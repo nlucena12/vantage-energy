@@ -4,47 +4,48 @@ import Photo from '../components/Photo.astro';
 import BookingForm from '../components/BookingForm.astro';
 import Ph from '../components/Ph.astro';
 import path from '../data/find-your-path.json';
-import { site, deadlines } from '../data/site.js';
+import { site } from '../data/site.js';
 
 const firstQuestion = path.questions.find((q) => q.id === path.start);
 
-// The next deadline that has not passed yet (re-checked in the browser too, so it stays right between rebuilds).
-const today = new Date().toISOString().slice(0, 10);
-const nextDue = deadlines.rows.find((r) => r.date >= today) ?? deadlines.rows[deadlines.rows.length - 1];
-
 const promises = [
+  { title: 'Higher NOI', text: 'Every dollar we cut from your utility bills is a dollar added to net operating income.' },
   { title: 'One contract', text: 'You sign with Vantage. Not with a list of separate trades.' },
-  { title: 'Licensed, insured contractors', text: 'Work performed by licensed, insured contractors that we hire and manage.' },
-  { title: 'Filed with the City', text: 'We complete the verification and file it. You get a copy.' },
+  { title: "Your city's energy mandates", text: 'We find the rules that apply to your building, do the work to meet them, and handle the filing.' },
   // This sentence is the only promise we make about incentives. Keep the wording.
   { title: 'Incentives', text: 'We find the incentives currently available to your building and structure the project to make the most of them.' },
 ];
 
+// NOI illustration. Simple math: added value = annual savings / cap rate.
+const noiExample = { savings: 12000, capRate: 0.07 };
+const addedValue = Math.round(noiExample.savings / noiExample.capRate / 1000) * 1000;
+const usd = (n) => '$' + n.toLocaleString('en-US');
+
 const steps = [
-  { title: 'Site walk', text: 'We walk the building, count the light fixtures, and look at the heating and kitchen equipment.' },
-  { title: 'Plan and price', text: 'You get one plan in plain English: the compliance path that fits your building, the work involved, and one price.' },
+  { title: 'Site walk', text: 'We walk the building, count the light fixtures, and look at the heating, cooling, and kitchen equipment.' },
+  { title: 'Plan and price', text: 'You get one plan in plain English: the upgrades that cut the most cost, what your city requires, the work involved, and one price.' },
   { title: 'We manage the work', text: 'Licensed, insured contractors do the work. We schedule them, keep it moving, and keep you posted.' },
-  { title: "We file it. You're compliant.", text: 'We put together the verification and file it with the City. You get a copy for your records.' },
+  { title: 'Lower bills. Higher NOI.', text: 'Your utility costs drop, your NOI goes up, and if your city has a mandate, we file the paperwork. You get a copy.' },
 ];
 
 const services = [
-  { photo: 'led', title: 'LED lighting retrofits', text: 'We replace old lighting with new LED fixtures or retrofit kits, inside and out. No plug-in tubes in old ballasts.' },
-  { photo: 'heat-pump', title: 'Heat pump electrification', text: 'We replace a gas furnace or rooftop unit with an electric heat pump. For some buildings, one replacement is the way to comply.' },
-  { photo: 'kitchen', title: 'Kitchen electrification', text: 'For restaurants, we replace a gas fryer, griddle, oven, steam cooker, or kitchen water heater with an electric one.' },
-  { photo: 'filings', title: 'Compliance filings', text: "We complete the City's verification and file it for you. If your building already complies, this may be all you need." },
+  { photo: 'led', title: 'LED lighting retrofits', text: 'We replace old lighting with new LED fixtures or retrofit kits, inside and out. Lower electric bills from day one. No plug-in tubes in old ballasts.' },
+  { photo: 'heat-pump', title: 'Heat pump electrification', text: 'We replace an aging gas furnace or rooftop unit with an efficient electric heat pump that heats and cools.' },
+  { photo: 'kitchen', title: 'Kitchen electrification', text: 'For restaurants, we replace a gas fryer, griddle, oven, steam cooker, or kitchen water heater with an efficient electric one.' },
+  { photo: 'filings', title: 'Compliance filings', text: "We complete the verification your city's energy mandate requires and file it for you." },
 ];
 
 const yourself = [
-  "Read the City's rules and work out which path fits",
+  "Work out which upgrades actually pay back and what your city's rules require",
   'Find a lighting contractor, an HVAC contractor, or both',
   "Compare bids that don't cover the same work",
   'Line up schedules, building access, and tenants',
   'Keep track of permits and inspections',
-  'Collect the verification documents and file with the City',
+  'Collect the documents and file them with your city',
 ];
 const withVantage = ['Walk the building with us', 'Approve one plan and one price', 'Sign one agreement'];
 ---
-<Base dock description="Vantage Energy handles Energize Denver compliance for small commercial and multifamily buildings in Denver. One contract. We handle the rest.">
+<Base dock description="Vantage Energy raises net operating income for commercial and multifamily buildings by cutting utility costs, and keeps them ahead of their city's energy mandates. One contract. We handle the rest.">
 
   <!-- Hero: headline over the building photo, with question 1 of Find Your Path live in the card -->
   <section class="hero">
@@ -53,13 +54,13 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
       <div class="col-span-full lg:col-span-7">
         <p class="hero-note" style="border-radius: 0.875rem;">
           <i></i>
-          <span>Next City deadline: <span data-next-date>{nextDue.day}, {nextDue.year}</span>, for buildings of <span data-next-size>{nextDue.size}</span></span>
+          <span>Cut utility costs. Raise NOI. Meet your city's energy mandates.</span>
         </p>
-        <h1 class="mt-6">Energize Denver compliance for commercial buildings.</h1>
+        <h1 class="mt-6">Lower utility bills. Higher NOI.</h1>
         <p class="wide mt-5 text-[1.375rem] font-bold leading-tight md:text-[1.75rem]" style="color: #f4f6f4;">One contract. We handle the rest.</p>
         <p class="lede mt-5 max-w-[52ch]">
-          If your Denver building is between 5,000 and 24,999 sq ft, the City has an energy rule it has to meet.
-          Vantage plans the work, manages the contractors who do it, and files the paperwork.
+          Vantage cuts the energy your commercial or multifamily building uses, so more of its income stays with you.
+          We plan the upgrades, manage the contractors who do the work, and handle your city's energy mandates along the way.
         </p>
         <div class="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:gap-7">
           <a href="/contact/" class="btn">{site.cta}</a>
@@ -99,43 +100,49 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
     </div>
   </section>
 
-  <!-- Does it apply to you? -->
+  <!-- NOI -->
   <section class="section">
     <div class="wrap cols gap-y-12">
       <div class="col-span-full lg:col-span-6">
-        <h2>Does Energize Denver apply to you?</h2>
-        <p class="lede mt-5">It does if all three of these are true.</p>
+        <h2>Utility savings go straight to NOI.</h2>
+        <p class="lede mt-5">Utilities are one of a building's biggest operating expenses. Cut them, and net operating income goes up by the same amount.</p>
         <ul class="checks mt-6 text-[1.125rem] font-semibold">
-          <li>The building is in the City and County of Denver.</li>
-          <li>It's a commercial or multifamily building.</li>
-          <li>It's 5,000 sq ft or larger.</li>
+          <li>Lower electric and gas bills, every month.</li>
+          <li>Higher NOI, which buyers and lenders value the building on.</li>
+          <li>Newer equipment, with fewer repair calls.</li>
         </ul>
         <p class="measure mt-8">
-          This site is about small buildings, 5,000 to 24,999 sq ft. They pick one way to comply.
-          For most, that's LED lighting. Some are better off replacing a gas heating unit with a heat pump,
-          and restaurants and condo buildings have their own options.
+          For most buildings, the fastest win is LED lighting. Others save more by replacing an aging gas furnace or
+          rooftop unit with a heat pump, and restaurants can electrify the kitchen. We price the options and tell you which pays back best.
         </p>
-        <p class="measure mt-4 text-soft">Buildings of 25,000 sq ft and larger follow different rules.</p>
       </div>
 
       <div class="col-span-full lg:col-span-5 lg:col-start-8">
-        <h3 class="text-[1.375rem]">When it's due</h3>
-        <ol class="due mt-5" data-deadlines>
-          {deadlines.rows.map((row) => (
-            <li class:list={[row === nextDue && 'is-next']} data-date={row.date} data-day={`${row.day}, ${row.year}`} data-size={row.size}>
-              <span class="chip flag">Next deadline</span>
-              <span class="year">{row.year}</span>
-              <span class="day">{row.day}</span>
-              <span class="size">{row.size}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="small mt-4 text-soft">
-          Deadlines as published by the City, checked {deadlines.checked}.{' '}
-          <a href={site.citySmallBuildingsUrl} rel="noopener">Look up your building on energizedenver.org</a>
+        <div class="dark rounded-3xl p-6 shadow-lift md:p-8">
+          <h3 class="text-[1.375rem]">What savings are worth</h3>
+          <p class="mt-5 text-[2.5rem] font-bold leading-none md:text-[3rem]">{usd(addedValue)}</p>
+          <p class="mt-3">in added building value from {usd(noiExample.savings)} a year in utility savings, at a {Math.round(noiExample.capRate * 100)}% cap rate.</p>
+          <p class="small mt-5" style="color: #c9d1cc;">Illustration only. Value = annual NOI increase ÷ cap rate. Your savings and cap rate will differ; we estimate your building's after the site walk.</p>
+          <p class="mt-6"><a href="/contact/" class="btn w-full">{site.cta}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- City mandates -->
+  <section class="section bg-wash">
+    <div class="wrap cols gap-y-8">
+      <div class="col-span-full lg:col-span-6">
+        <h2>Your city's energy mandates, handled.</h2>
+        <p class="lede mt-5">A growing number of cities and states now require commercial and multifamily buildings to report or cut their energy use.</p>
+      </div>
+      <div class="col-span-full lg:col-span-5 lg:col-start-8">
+        <p class="measure">
+          The rules, size thresholds, and deadlines differ from city to city. We find out what applies to your building,
+          fold it into the same project that lowers your bills, and file what your city needs to see.
         </p>
         <p class="small mt-4 font-semibold">
-          Not sure where your building falls? <a href="/contact/">{site.cta}</a>
+          Not sure if your building is covered? <a href="/contact/">{site.cta}</a>
         </p>
       </div>
     </div>
@@ -161,7 +168,7 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
   <section class="section">
     <div class="wrap">
       <h2>What we do</h2>
-      <p class="lede measure mt-4 text-soft">Four kinds of work, one company responsible for all of it.</p>
+      <p class="lede measure mt-4 text-soft">Four kinds of work that cut operating costs, one company responsible for all of it.</p>
     </div>
     <div class="mx-auto mt-9 w-full max-w-[76rem] md:px-8">
       <ul class="rail" tabindex="0" aria-label="Services">
@@ -209,24 +216,28 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
       <h2 class="col-span-full lg:col-span-4">Common questions</h2>
       <div class="faq col-span-full lg:col-span-8">
         <details>
-          <summary>What is Energize Denver?</summary>
-          <div class="answer-text">It's the City and County of Denver's energy policy for existing buildings. It covers commercial and multifamily buildings of 5,000 sq ft and larger. Buildings between 5,000 and 24,999 sq ft have to take steps to reduce energy use, most often by upgrading to LED lighting.</div>
+          <summary>How does cutting energy use raise NOI?</summary>
+          <div class="answer-text">Net operating income is income minus operating expenses, and utilities are an operating expense. When the building uses less energy, expenses drop and NOI rises by the same amount. Because buildings are valued on NOI, lower utility costs also raise what the building is worth.</div>
         </details>
         <details>
-          <summary>How do I find my building's square footage and deadline?</summary>
-          <div class="answer-text">The City lists covered small buildings in its Small Building Look Up Tool at <a href={site.citySmallBuildingsUrl} rel="noopener">energizedenver.org</a>. If you'd rather not dig, <a href="/contact/">book a free compliance check</a> and we'll look it up.</div>
+          <summary>What are city energy mandates?</summary>
+          <div class="answer-text">Many cities and some states require existing commercial and multifamily buildings to report their energy use, cut it, or both. They're often called benchmarking or building performance standards. The rules and deadlines vary by city, so we check what applies to your building.</div>
         </details>
         <details>
-          <summary>What does the free compliance check include?</summary>
-          <div class="answer-text"><Ph text="what the free compliance check includes and how long it takes" /></div>
+          <summary>How do I know if my building is covered?</summary>
+          <div class="answer-text">Your city usually publishes which buildings are covered. If you'd rather not dig, <a href="/contact/">book a free savings check</a> and we'll look it up.</div>
+        </details>
+        <details>
+          <summary>What does the free savings check include?</summary>
+          <div class="answer-text"><Ph text="what the free savings check includes and how long it takes" /></div>
         </details>
         <details>
           <summary>Who does the work?</summary>
           <div class="answer-text">You sign one agreement with Vantage, and we plan and manage the project from start to finish. Work performed by licensed, insured contractors.</div>
         </details>
         <details>
-          <summary>My lights are already LED. Do I still need to do anything?</summary>
-          <div class="answer-text">Possibly just the paperwork. If at least 97% of your fixtures are LED, you may already comply, but the City still needs to see it documented. We verify it and file it.</div>
+          <summary>My lights are already LED. Is there anything left to save?</summary>
+          <div class="answer-text">Often, yes. Heating, cooling, and kitchen equipment can be bigger costs than lighting. If your city has a mandate, you may also just need the paperwork. We check both.</div>
         </details>
         <details>
           <summary>What will it cost?</summary>
@@ -237,16 +248,12 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
           <div class="answer-text">We find the incentives currently available to your building and structure the project to make the most of them.</div>
         </details>
         <details>
-          <summary>What if I can't get it done by my deadline?</summary>
-          <div class="answer-text">The City offers extensions for situations like a pending sale, high vacancy, or budget approval cycles. The City decides whether to grant one. We can help you work out whether to ask.</div>
+          <summary>What if I can't meet my city's deadline?</summary>
+          <div class="answer-text">Some cities offer extensions or alternative paths. Your city decides whether to grant one. We can help you work out whether to ask.</div>
         </details>
         <details>
-          <summary>Do you work with buildings of 25,000 sq ft and larger?</summary>
-          <div class="answer-text">Larger buildings follow different rules. <a href="/contact/">Let's talk.</a></div>
-        </details>
-        <details>
-          <summary>Is Vantage part of the City?</summary>
-          <div class="answer-text">No. Vantage Energy is a private company. The City makes the final call on whether a building complies.</div>
+          <summary>Is Vantage part of a city program?</summary>
+          <div class="answer-text">No. Vantage Energy is a private company and isn't affiliated with any city, state, or government program. Your city makes the final call on whether a building complies with its rules.</div>
         </details>
       </div>
     </div>
@@ -257,7 +264,7 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
     <div class="wrap cols items-center gap-y-10">
       <div class="col-span-full lg:col-span-6">
         <h2>{site.cta}</h2>
-        <p class="lede mt-5 max-w-[36ch]">Tell us about the building. We look it up in the City's records and get back to you.</p>
+        <p class="lede mt-5 max-w-[36ch]">Tell us about the building. We look at where it can save and what your city requires, then get back to you.</p>
         <p class="small mt-6 max-w-[40ch]">Rather start with a few questions? <a href="/find-your-path/" style="color: #f4f6f4;">Find your path</a></p>
       </div>
       <div class="col-span-full lg:col-span-6">
@@ -268,17 +275,3 @@ const withVantage = ['Walk the building with us', 'Approve one plan and one pric
     </div>
   </section>
 </Base>
-
-<script is:inline>
-  // Keep "next deadline" correct after a deadline passes, even if the site hasn't been rebuilt.
-  (function () {
-    var rows = [].slice.call(document.querySelectorAll('[data-deadlines] li'));
-    if (!rows.length) return;
-    var today = new Date().toISOString().slice(0, 10);
-    var next = rows.filter(function (r) { return r.dataset.date >= today; })[0] || rows[rows.length - 1];
-    rows.forEach(function (r) { r.classList.toggle('is-next', r === next); });
-    var d = document.querySelector('[data-next-date]'), s = document.querySelector('[data-next-size]');
-    if (d) d.textContent = next.dataset.day;
-    if (s) s.textContent = next.dataset.size;
-  })();
-</script>

@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import archivoFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 const { title, description, dock = false } = Astro.props;
-const fullTitle = title ? `${title} | Vantage Energy` : 'Vantage Energy | Energize Denver compliance for small buildings';
+const fullTitle = title ? `${title} | Vantage Energy` : 'Vantage Energy | Lower utility bills. Higher NOI.';
 ---
 <!doctype html>
 <html lang="en">
@@ -31,7 +31,7 @@ const fullTitle = title ? `${title} | Vantage Energy` : 'Vantage Energy | Energi
     <Footer dock={dock} />
     {dock && (
       <div class="dock" data-dock>
-        <a href="/contact/" class="btn">Book a free compliance check</a>
+        <a href="/contact/" class="btn">Book a free savings check</a>
       </div>
       <script is:inline>
         (function () {

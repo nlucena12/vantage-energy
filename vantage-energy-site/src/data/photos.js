@@ -17,10 +17,10 @@
   about       Colin Lloyd, Denver              https://unsplash.com/photos/hAZVYvkEbxk
 */
 export const photos = {
-  hero: { alt: "An older red brick commercial building in Denver's LoDo neighborhood" },
+  hero: { alt: "An older red brick commercial building" },
   led: { alt: 'Rows of linear light fixtures above warehouse shelving' },
   'heat-pump': { alt: 'A row of outdoor heating and cooling units on a rooftop' },
   kitchen: { alt: 'Stainless steel equipment in a commercial kitchen' },
   filings: { alt: 'Hands filling out a paper form at a desk' },
-  about: { alt: 'A red brick building on a snowy Denver street' },
+  about: { alt: 'A red brick building on a snowy street' },
 };
