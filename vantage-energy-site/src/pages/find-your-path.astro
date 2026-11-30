@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import BookingForm from '../components/BookingForm.astro';
 import PathMap from '../components/PathMap.astro';
-import Ph from '../components/Ph.astro';
 import data from '../data/find-your-path.json';
 import { site } from '../data/site.js';
 
@@ -13,16 +12,15 @@ const total = questions.length;
 const parentOf = {};
 questions.forEach((q) => q.answers.forEach((a) => { parentOf[a.goto] ??= q.id; }));
 
-const [noteBefore, noteAfter] = meta.footnote.split('{date}');
 ---
 <Base
   title="Find your path"
-  description="Answer a few yes-or-no questions to see how your Denver building can comply with Energize Denver."
+  description="Answer a few questions to see which upgrades can cut your building's utility costs and meet your city's energy mandates."
 >
   <div class="dark plan-grid">
     <div class="wrap pb-28 pt-8 md:pb-32 md:pt-12">
       <h1 class="text-[1.75rem] md:text-[2.25rem]">Find your path</h1>
-      <p class="mt-2 max-w-[48ch]">Answer up to {total} questions. See how your building can comply and what we would handle.</p>
+      <p class="mt-2 max-w-[48ch]">Answer up to {total} questions. See which upgrades fit your building and what we would handle.</p>
     </div>
   </div>
 
@@ -68,7 +66,7 @@ const [noteBefore, noteAfter] = meta.footnote.split('{date}');
               <a class="btn w-full md:w-auto" href="#book" data-book>{site.cta}</a>
             </p>
             {r.showExtensionLink && (
-              <p class="small measure mt-6 text-soft"><a href={meta.extensionUrl} rel="noopener">{meta.extensionText}</a></p>
+              <p class="small measure mt-6 text-soft">{meta.extensionText}</p>
             )}
             <p class="small mt-4 font-semibold"><a href={`#${data.start}`}>Start over</a></p>
           </section>
@@ -77,7 +75,7 @@ const [noteBefore, noteAfter] = meta.footnote.split('{date}');
 
       <div class="card card-lift col-span-full p-5 md:p-8 lg:col-span-5 lg:p-7" id="book" data-booking>
         <h2 class="text-[1.5rem] md:text-[1.75rem]" tabindex="-1">{site.cta}</h2>
-        <p class="mb-5 mt-3 text-soft">Tell us about the building. We look it up in the City's records and get back to you.</p>
+        <p class="mb-5 mt-3 text-soft">Tell us about the building. We look at where it can save and what your city requires, then get back to you.</p>
         <BookingForm id="path" source="find-your-path" stacked />
       </div>
     </div>
@@ -94,8 +92,7 @@ const [noteBefore, noteAfter] = meta.footnote.split('{date}');
     </details>
 
     <p class="small measure mt-10 border-t border-rule pt-6 text-soft">
-      {noteBefore}<Ph text={meta.guidanceDate} />{noteAfter}{' '}
-      <a href={meta.cityUrl} rel="noopener">energizedenver.org</a>
+      {meta.footnote}
     </p>
   </section>
 </Base>
@@ -159,7 +156,7 @@ const [noteBefore, noteAfter] = meta.footnote.split('{date}');
   });
   show(current(), false);
 
-  // "Book a free compliance check" on a result jumps to the form without leaving the result.
+  // "Book a free savings check" on a result jumps to the form without leaving the result.
   document.querySelectorAll('[data-book]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();

@@ -36,7 +36,7 @@ const { id = 'book', source = '', stacked = false } = Astro.props;
   </div>
   <div class="field">
     <label for={`${id}-address`}>Building address</label>
-    <span class="hint" id={`${id}-address-hint`}>We use it to look up your building in the City's records.</span>
+    <span class="hint" id={`${id}-address-hint`}>We use it to look up your building and the energy rules that apply to it.</span>
     <input id={`${id}-address`} name="building-address" type="text" autocomplete="street-address" aria-describedby={`${id}-address-hint`} required />
   </div>
   <div class="field">
