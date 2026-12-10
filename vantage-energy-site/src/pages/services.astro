@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Packages from '../components/Packages.astro';
+import BookSection from '../components/BookSection.astro';
+import { site } from '../data/site.js';
+import { services } from '../data/offer.js';
+let n = 0;
+---
+<Base title="Services" description="Everything Vantage Energy does for office and retail buildings: energy audits, LED lighting and controls, rooftop unit replacement, heat pumps, building controls, incentives, permits and city energy filings.">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero-top mono"><span>Services</span><span>{services.reduce((a, g) => a + g.items.length, 0)} capabilities · 1 contract</span></div>
+      <h1 class="display h1" style="max-width: 13ch">Everything it takes to lower your bills.</h1>
+      <p class="lede">We audit the building, design the upgrades, install them with licensed, insured crews, and handle the paperwork. Here’s the full list.</p>
+      <div class="btn-row mt-4">
+        <a href="/contact/" class="btn">{site.cta} <span class="arr">→</span></a>
+        <a href="#packages" class="btn ghost">See the packages</a>
+      </div>
+    </div>
+  </section>
+
+  {services.map((g, gi) => (
+    <section class:list={['section tight', gi % 2 === 1 && 'band']}>
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom: 28px" data-reveal>
+          <div class="sec-label mono"><span>{g.group}</span><span>{String(gi + 1).padStart(2, '0')}</span></div>
+        </div>
+        <div class="caps" style="border-top: 0" data-reveal>
+          {g.items.map((i) => {
+            n += 1;
+            return (
+              <div class="cap">
+                <span class="mono">{String(n).padStart(2, '0')}</span>
+                <p class="h4">{i.name}</p>
+                <p>{i.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section deep">
+    <div class="wrap">
+      <div class="grid12" style="align-items:center">
+        <div style="grid-column: span 12" class="frame" data-reveal>
+          <Photo name="heat-pump" ratio="21 / 8" sizes="100vw" />
+        </div>
+      </div>
+      <div class="grid12 mt-5">
+        <div style="grid-column: 1 / -1" data-reveal>
+          <div class="sec-label mono"><span>Who does the work</span></div>
+          <h2 class="display h2 mt-3" style="max-width: 16ch">Licensed crews. Our supervision. Your one point of contact.</h2>
+        </div>
+        <div style="grid-column: 1 / -1" class="caps mt-3" data-reveal>
+          <div class="cap"><span class="mono">Licensed</span><p class="h4">Licensed trades</p><p>Electrical and mechanical work is done by licensed contractors in your area.</p></div>
+          <div class="cap"><span class="mono">Insured</span><p class="h4">Insured crews</p><p>Every crew on your site carries insurance. Ask us for certificates any time.</p></div>
+          <div class="cap"><span class="mono">Supervised</span><p class="h4">Supervisor of Record</p><p>Our Supervisor of Record is the licensed professional responsible for permitted work on your job.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages">
+    <div class="wrap">
+      <SectionHead label="How it’s sold" title="Bundled into three packages." lede="You don’t buy services one by one. After the audit we group the fixes that make sense for your building into three packages, so the decision is simple." />
+      <Packages />
+    </div>
+  </section>
+
+  <BookSection source="services" />
+</Base>

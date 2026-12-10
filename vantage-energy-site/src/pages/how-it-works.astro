@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Steps from '../components/Steps.astro';
+import Packages from '../components/Packages.astro';
+import BookSection from '../components/BookSection.astro';
+import { site } from '../data/site.js';
+---
+<Base title="How it works" description="How Vantage Energy works: a free savings check, an ASHRAE energy audit, three savings packages to choose from, installation by licensed crews, and a check that the savings showed up.">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero-top mono"><span>How it works</span><span>5 steps · 2 decisions</span></div>
+      <h1 class="display h1" style="max-width: 14ch">Audit first. Then spend only where it pays.</h1>
+      <p class="lede">Guessing is how upgrades go wrong. We measure first, price every fix, and let you choose. Here’s every step, and who does what.</p>
+      <div class="btn-row mt-4">
+        <a href="/contact/" class="btn">{site.cta} <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <SectionHead label="The process" right="Start to finish" title="Who does what." />
+      <Steps />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="The audit" right="Step 02" title="An energy audit, explained in plain English." lede="We follow ASHRAE’s audit standard, the method engineers use across the industry. It comes in levels. We pick the one your building needs, not the most expensive one." />
+      <div class="packages">
+        <article class="ticket pkg" data-reveal>
+          <div class="pkg-top"><span class="mono">ASHRAE Level 1</span><span class="tag mono">Walk-through</span></div>
+          <h3 class="h3">Find the easy money.</h3>
+          <p class="for">A bill review and a walk through the building to spot the low-cost fixes.</p>
+          <span class="mono label">Good for</span>
+          <ul class="checks"><li>Smaller buildings</li><li>Lighting and schedule fixes</li><li>Deciding if a deeper audit is worth it</li></ul>
+        </article>
+        <article class="ticket pkg featured" data-reveal>
+          <div class="pkg-top"><span class="mono">ASHRAE Level 2</span><span class="tag lime mono">Most common</span></div>
+          <h3 class="h3">Price every upgrade.</h3>
+          <p class="for">We measure equipment and usage, then work out the cost, savings and payback of each fix. This is what builds your three packages.</p>
+          <span class="mono label">Good for</span>
+          <ul class="checks"><li>Office and retail buildings with aging equipment</li><li>Owners comparing real options</li><li>Most city energy rules and incentive programs</li></ul>
+        </article>
+        <article class="ticket pkg" data-reveal>
+          <div class="pkg-top"><span class="mono">ASHRAE Level 3</span><span class="tag mono">Engineering study</span></div>
+          <h3 class="h3">Plan a major project.</h3>
+          <p class="for">A detailed engineering study for big, expensive changes, like replacing a central plant.</p>
+          <span class="mono label">Good for</span>
+          <ul class="checks"><li>Large buildings</li><li>Projects that need lender-grade numbers</li><li>Major system replacements</li></ul>
+        </article>
+      </div>
+
+      <div class="grid12 mt-6" style="align-items:center">
+        <div class="frame lift" style="grid-column: span 12; max-width: 100%;" data-reveal>
+          <Photo name="lighting" ratio="21 / 9" sizes="100vw" />
+        </div>
+        <div style="grid-column: 1 / -1" data-reveal>
+          <div class="sec-label mono mt-4"><span>What we look at</span></div>
+          <div class="caps mt-2" style="border-top:0">
+            <div class="cap"><span class="mono">01</span><p class="h4">Your bills</p><p>12 to 24 months of electric and gas, to see when and how the building uses energy.</p></div>
+            <div class="cap"><span class="mono">02</span><p class="h4">Every light</p><p>Fixture types, wattage, hours on, and where sensors would pay.</p></div>
+            <div class="cap"><span class="mono">03</span><p class="h4">Heating and cooling</p><p>Age, size, condition and settings of every unit on the roof and in the building.</p></div>
+            <div class="cap"><span class="mono">04</span><p class="h4">Controls and schedules</p><p>What runs at night, on weekends and over empty space.</p></div>
+            <div class="cap"><span class="mono">05</span><p class="h4">Hot water and plug loads</p><p>Water heaters, kitchens, signs and equipment that never turn off.</p></div>
+            <div class="cap"><span class="mono">06</span><p class="h4">The shell</p><p>Windows, doors, roof and insulation, where fixing them pays.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <SectionHead label="After the audit" right="Step 03" title="Your three packages." lede="Everything the audit finds goes into one of three packages. You see the price, yearly savings and payback of each, side by side, before you commit." />
+      <Packages />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="After the install" right="Step 05" title="We check that the savings showed up." lede="Once the work is done, we compare your bills before and after, adjusting for weather, and send you a short report. If something isn’t performing, we find out why." />
+      <ul class="checks" style="max-width: 60ch" data-reveal>
+        <li>Before-and-after bill comparison</li>
+        <li>Rebate and incentive paperwork filed and tracked</li>
+        <li>City energy rule filings, if your building needs them</li>
+        <li>A copy of everything for your records and your next buyer</li>
+      </ul>
+    </div>
+  </section>
+
+  <BookSection source="how-it-works" />
+</Base>

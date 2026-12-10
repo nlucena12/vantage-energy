@@ -1,277 +1,330 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import BookingForm from '../components/BookingForm.astro';
-import Ph from '../components/Ph.astro';
-import path from '../data/find-your-path.json';
+import SectionHead from '../components/SectionHead.astro';
+import Packages from '../components/Packages.astro';
+import Steps from '../components/Steps.astro';
+import CaseCard from '../components/CaseCard.astro';
+import BookSection from '../components/BookSection.astro';
 import { site } from '../data/site.js';
+import { services } from '../data/offer.js';
+import { caseStudies, featuredCases } from '../data/case-studies.js';
 
-const firstQuestion = path.questions.find((q) => q.id === path.start);
-
-const promises = [
-  { title: 'Higher NOI', text: 'Every dollar we cut from your utility bills is a dollar added to net operating income.' },
-  { title: 'One contract', text: 'You sign with Vantage. Not with a list of separate trades.' },
-  { title: "Your city's energy mandates", text: 'We find the rules that apply to your building, do the work to meet them, and handle the filing.' },
-  // This sentence is the only promise we make about incentives. Keep the wording.
-  { title: 'Incentives', text: 'We find the incentives currently available to your building and structure the project to make the most of them.' },
-];
-
-// NOI illustration. Simple math: added value = annual savings / cap rate.
-const noiExample = { savings: 12000, capRate: 0.07 };
-const addedValue = Math.round(noiExample.savings / noiExample.capRate / 1000) * 1000;
-const usd = (n) => '$' + n.toLocaleString('en-US');
-
-const steps = [
-  { title: 'Site walk', text: 'We walk the building, count the light fixtures, and look at the heating, cooling, and kitchen equipment.' },
-  { title: 'Plan and price', text: 'You get one plan in plain English: the upgrades that cut the most cost, what your city requires, the work involved, and one price.' },
-  { title: 'We manage the work', text: 'Licensed, insured contractors do the work. We schedule them, keep it moving, and keep you posted.' },
-  { title: 'Lower bills. Higher NOI.', text: 'Your utility costs drop, your NOI goes up, and if your city has a mandate, we file the paperwork. You get a copy.' },
-];
-
-const services = [
-  { photo: 'led', title: 'LED lighting retrofits', text: 'We replace old lighting with new LED fixtures or retrofit kits, inside and out. Lower electric bills from day one. No plug-in tubes in old ballasts.' },
-  { photo: 'heat-pump', title: 'Heat pump electrification', text: 'We replace an aging gas furnace or rooftop unit with an efficient electric heat pump that heats and cools.' },
-  { photo: 'kitchen', title: 'Kitchen electrification', text: 'For restaurants, we replace a gas fryer, griddle, oven, steam cooker, or kitchen water heater with an efficient electric one.' },
-  { photo: 'filings', title: 'Compliance filings', text: "We complete the verification your city's energy mandate requires and file it for you." },
-];
-
-const yourself = [
-  "Work out which upgrades actually pay back and what your city's rules require",
-  'Find a lighting contractor, an HVAC contractor, or both',
-  "Compare bids that don't cover the same work",
-  'Line up schedules, building access, and tenants',
-  'Keep track of permits and inspections',
-  'Collect the documents and file them with your city',
-];
-const withVantage = ['Walk the building with us', 'Approve one plan and one price', 'Sign one agreement'];
+const featured = featuredCases.map((s) => caseStudies.find((c) => c.slug === s));
+// Short capability list for the homepage: the first item or two from each group.
+const shortCaps = services.flatMap((g) => g.items.slice(0, g.group === 'Heating & cooling' ? 3 : 2).map((i) => ({ ...i, group: g.group })));
 ---
-<Base dock description="Vantage Energy raises net operating income for commercial and multifamily buildings by cutting utility costs, and keeps them ahead of their city's energy mandates. One contract. We handle the rest.">
+<Base description="Vantage Energy audits office and retail buildings, builds savings packages you choose from, and installs them with licensed, insured crews. Lower utility bills, one contract.">
 
-  <!-- Hero: headline over the building photo, with question 1 of Find Your Path live in the card -->
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-media"><Photo name="hero" sizes="100vw" eager /></div>
-    <div class="wrap cols items-center gap-y-10 py-10 md:py-16 lg:py-20">
-      <div class="col-span-full lg:col-span-7">
-        <p class="hero-note" style="border-radius: 0.875rem;">
-          <i></i>
-          <span>Cut utility costs. Raise NOI. Meet your city's energy mandates.</span>
-        </p>
-        <h1 class="mt-6">Lower utility bills. Higher NOI.</h1>
-        <p class="wide mt-5 text-[1.375rem] font-bold leading-tight md:text-[1.75rem]" style="color: #f4f6f4;">One contract. We handle the rest.</p>
-        <p class="lede mt-5 max-w-[52ch]">
-          Vantage cuts the energy your commercial or multifamily building uses, so more of its income stays with you.
-          We plan the upgrades, manage the contractors who do the work, and handle your city's energy mandates along the way.
-        </p>
-        <div class="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:gap-7">
-          <a href="/contact/" class="btn">{site.cta}</a>
-          <a href="#how" class="link-quiet">See how it works</a>
-        </div>
-      </div>
-
-      <div class="col-span-full lg:col-span-5">
-        <div class="card card-lift hang p-5 md:p-7">
-          <p class="font-bold leading-snug">Answer up to {path.questions.length} questions, see what your building needs.</p>
-          <ol class="progress mt-4" aria-hidden="true">
-            {path.questions.map((_, k) => <li class:list={[k === 0 && 'is-now']}></li>)}
-          </ol>
-          <p class="small mt-4 text-soft">Question 1 of {path.questions.length}</p>
-          <h2 class="mt-1 text-[1.5rem] md:text-[1.75rem]" style="line-height: 1.12;">{firstQuestion.text}</h2>
-          <ul class="mt-5 grid gap-2.5">
-            {firstQuestion.answers.map((a) => (
-              <li><a class="answer" href={`/find-your-path/#${a.goto}`}>{a.label}</a></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- What you get -->
-  <section class="after-hang pb-4">
     <div class="wrap">
-      <ul class="grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-4">
-        {promises.map((p) => (
-          <li class="border-t-[3px] border-ink pt-4">
-            <h2 class="text-[1.25rem]" style="font-stretch: 110%; letter-spacing: -0.01em; line-height: 1.2;">{p.title}</h2>
-            <p class="mt-2 max-w-[38ch] text-soft">{p.text}</p>
-          </li>
-        ))}
-      </ul>
+      <div class="hero-top mono"><span>For owners and managers of office and retail buildings</span><span class="hide-sm">Audit · Plan · Install</span></div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="display h1">Spend less on power. <span class="hl"><i></i><span>Keep more</span></span> of your rent.</h1>
+          <p class="lede">
+            We find where your building wastes energy, show you what each fix costs and saves, then install it with licensed,
+            insured crews. You sign one contract. We handle everything else.
+          </p>
+          <div class="btn-row">
+            <a href="/contact/" class="btn">{site.cta} <span class="arr">→</span></a>
+            <a href="/find-your-path/" class="btn ghost">Take the 1-minute check</a>
+          </div>
+          <p class="hero-note small">Free, no obligation. If an upgrade won’t pay off, we’ll tell you.</p>
+        </div>
+
+        <aside class="ticket plan lift" aria-label="Example savings plan">
+          <div class="plan-top mono"><span>Savings plan</span><span class="tag dash mono">Example</span></div>
+          <p class="plan-title">What you get after the audit</p>
+          <p class="plan-meta">Three packages, side by side. You pick.</p>
+          <table class="plan-table">
+            <thead><tr><th scope="col">Package</th><th scope="col">Cost</th><th scope="col">Saves / yr</th><th scope="col">Pays back</th></tr></thead>
+            <tbody>
+              <tr><td>1 · Quick wins<span>LED, sensors, schedules</span></td><td>$46,000</td><td>$13,500</td><td>3.4 yrs</td></tr>
+              <tr class="pick"><td>2 · Core upgrade<span>+ new rooftop units</span></td><td>$185,000</td><td>$27,000</td><td>6.9 yrs</td></tr>
+              <tr><td>3 · Whole building<span>+ heat pumps, envelope</span></td><td>$410,000</td><td>$38,000</td><td>10.8 yrs</td></tr>
+            </tbody>
+          </table>
+          <div class="plan-foot"><span>Illustrative numbers for a 40,000 sq ft office. Not a quote.</span><span class="mono">Before incentives</span></div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <!-- NOI -->
-  <section class="section">
-    <div class="wrap cols gap-y-12">
-      <div class="col-span-full lg:col-span-6">
-        <h2>Utility savings go straight to NOI.</h2>
-        <p class="lede mt-5">Utilities are one of a building's biggest operating expenses. Cut them, and net operating income goes up by the same amount.</p>
-        <ul class="checks mt-6 text-[1.125rem] font-semibold">
-          <li>Lower electric and gas bills, every month.</li>
-          <li>Higher NOI, which buyers and lenders value the building on.</li>
-          <li>Newer equipment, with fewer repair calls.</li>
-        </ul>
-        <p class="measure mt-8">
-          For most buildings, the fastest win is LED lighting. Others save more by replacing an aging gas furnace or
-          rooftop unit with a heat pump, and restaurants can electrify the kitchen. We price the options and tell you which pays back best.
-        </p>
-      </div>
-
-      <div class="col-span-full lg:col-span-5 lg:col-start-8">
-        <div class="dark rounded-3xl p-6 shadow-lift md:p-8">
-          <h3 class="text-[1.375rem]">What savings are worth</h3>
-          <p class="mt-5 text-[2.5rem] font-bold leading-none md:text-[3rem]">{usd(addedValue)}</p>
-          <p class="mt-3">in added building value from {usd(noiExample.savings)} a year in utility savings, at a {Math.round(noiExample.capRate * 100)}% cap rate.</p>
-          <p class="small mt-5" style="color: #c9d1cc;">Illustration only. Value = annual NOI increase ÷ cap rate. Your savings and cap rate will differ; we estimate your building's after the site walk.</p>
-          <p class="mt-6"><a href="/contact/" class="btn w-full">{site.cta}</a></p>
+  <!-- PROOF STRIP -->
+  <section class="tight" aria-label="Why it matters">
+    <div class="wrap">
+      <div class="stats" data-reveal>
+        <div class="stat">
+          <p class="num">⅓</p>
+          <p>of a typical office building’s operating budget goes to energy. It’s the single biggest operating expense.</p>
+          <a class="src mono" href="https://www.energystar.gov/ia/partners/spp_res/Custom_Corporate_Real_Estate.pdf">Source: ENERGY STAR ↗</a>
+        </div>
+        <div class="stat">
+          <p class="num">30%</p>
+          <p>Up to this share of a commercial building’s energy is often wasted, much of it on lights, heating and cooling running when no one needs them.</p>
+          <a class="src mono" href="https://www.energystar.gov/buildings/about-us">Source: ENERGY STAR ↗</a>
+        </div>
+        <div class="stat">
+          <p class="num">53%</p>
+          <p>less lighting energy at a 48,000 sq ft office after switching to LED. It paid for itself in 2.9 years.</p>
+          <a class="src mono" href="/case-studies/#us-toy-office-lighting">Case study: U.S. Dept. of Energy →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- City mandates -->
-  <section class="section bg-wash">
-    <div class="wrap cols gap-y-8">
-      <div class="col-span-full lg:col-span-6">
-        <h2>Your city's energy mandates, handled.</h2>
-        <p class="lede mt-5">A growing number of cities and states now require commercial and multifamily buildings to report or cut their energy use.</p>
-      </div>
-      <div class="col-span-full lg:col-span-5 lg:col-start-8">
-        <p class="measure">
-          The rules, size thresholds, and deadlines differ from city to city. We find out what applies to your building,
-          fold it into the same project that lowers your bills, and file what your city needs to see.
-        </p>
-        <p class="small mt-4 font-semibold">
-          Not sure if your building is covered? <a href="/contact/">{site.cta}</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="dark plan-grid section" id="how">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <ol class="route mt-12">
-        {steps.map((s) => (
-          <li>
-            <h3>{s.title}</h3>
-            <p class="mt-2 max-w-[36ch]">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="mt-12"><a href="/contact/" class="btn w-full md:w-auto">{site.cta}</a></p>
-    </div>
-  </section>
-
-  <!-- Services -->
+  <!-- WHO WE WORK WITH -->
   <section class="section">
     <div class="wrap">
-      <h2>What we do</h2>
-      <p class="lede measure mt-4 text-soft">Four kinds of work that cut operating costs, one company responsible for all of it.</p>
-    </div>
-    <div class="mx-auto mt-9 w-full max-w-[76rem] md:px-8">
-      <ul class="rail" tabindex="0" aria-label="Services">
-        {services.map((s) => (
-          <li>
-            <article class="svc">
-              <Photo name={s.photo} sizes="(min-width: 48rem) 45vw, 82vw" />
-              <div class="svc-body">
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+      <SectionHead label="Who we work with" right="01" title="Built for office buildings and retail space." lede="Both waste energy in predictable places. We know where to look." />
+      <div class="types">
+        <article class="card type lift" data-reveal>
+          <Photo name="office" ratio="16 / 10" sizes="(min-width: 860px) 50vw, 100vw" />
+          <div class="type-body">
+            <span class="tag mono">Office buildings</span>
+            <h3 class="h3">Lights and air running over empty desks.</h3>
+            <p>Offices are full for part of the week, but the building often runs far longer. That gap is money.</p>
+            <span class="mono label">Where the money usually is</span>
+            <ul class="dashes">
+              <li>Old fluorescent ceiling panels on 12+ hours a day</li>
+              <li>Heating and cooling on at night and on weekends</li>
+              <li>Rooftop units older than the current lease</li>
+              <li>Fresh-air settings sized for a full floor, every day</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card type lift" data-reveal>
+          <Photo name="storefront" ratio="16 / 10" sizes="(min-width: 860px) 50vw, 100vw" />
+          <div class="type-body">
+            <span class="tag mono">Retail space</span>
+            <h3 class="h3">Bright floors, open doors and signs on all night.</h3>
+            <p>Shops need light and comfort to sell. They don’t need to pay for it twice.</p>
+            <span class="mono label">Where the money usually is</span>
+            <ul class="dashes">
+              <li>Sales-floor lighting from open to close, and after</li>
+              <li>Parking lot, canopy and sign lights left on all night</li>
+              <li>Rooftop units working hard against open doors</li>
+              <li>Shared meters in strip centers that no one watches</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="mt-3 soft center" data-reveal>Also: mixed-use, medical office, strip centers and flex space.</p>
     </div>
   </section>
 
-  <!-- One contract -->
-  <section class="section pt-0">
+  <!-- HOW IT WORKS -->
+  <section class="section band">
     <div class="wrap">
-      <h2 class="max-w-[24ch]">Why one contract beats juggling contractors</h2>
-      <div class="cols mt-10 items-start gap-y-6">
-        <div class="col-span-full rounded-3xl border-[1.5px] border-dashed border-soft/50 p-6 md:col-span-4 md:p-8 lg:col-span-6">
-          <h3>If you run the project yourself</h3>
-          <ul class="dashes mt-5">
-            {yourself.map((item) => <li>{item}</li>)}
+      <SectionHead label="How it works" right="02" title="Audit. Pick a package. We install." lede="Five steps. You make two decisions. We do the rest." />
+      <Steps />
+      <p class="mt-4" data-reveal><a href="/how-it-works/" class="link">More on the audit and the process →</a></p>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="Savings packages" right="03" title="Three ways to save. <span class='hl'><i></i><span>You choose.</span></span>" lede="After the audit, every fix lands in one of three packages, from quick wins to a whole-building upgrade. Each comes with a real price and a real payback." />
+      <Packages />
+    </div>
+  </section>
+
+  <!-- MONEY / CALCULATOR -->
+  <section class="section deep">
+    <div class="wrap">
+      <SectionHead label="Where the savings go" right="04" title="Every dollar you stop paying the utility stays with you." lede="Lower bills mean more of each month’s rent is yours to keep. And because buyers and lenders value a building on what it earns, they raise what it’s worth too." />
+      <div class="card calc" data-reveal data-calc style="color: var(--ink)">
+        <div class="calc-in">
+          <div>
+            <label class="mono" for="bill">Your monthly utility bills <span>Electric + gas</span></label>
+            <div class="money-input"><span>$</span><input id="bill" type="text" inputmode="numeric" value="6,500" data-bill aria-describedby="bill-hint" /></div>
+            <p id="bill-hint" class="small soft mt-1">For the whole building, on average.</p>
+          </div>
+          <div>
+            <label class="mono" for="cut">Cut from the upgrades <output class="big" for="cut" data-pct-out>20%</output></label>
+            <input id="cut" type="range" min="5" max="45" step="5" value="20" data-pct />
+            <div class="chips mt-1" role="group" aria-label="Example levels">
+              <button type="button" data-set="10" aria-pressed="false">Quick wins · 10%</button>
+              <button type="button" data-set="20" aria-pressed="true">Core · 20%</button>
+              <button type="button" data-set="35" aria-pressed="false">Whole building · 35%</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="out-row main"><span>You keep, every month</span><span class="v"><span data-month>$1,300</span></span></div>
+          <div class="out-row"><span>Every year</span><span class="v" data-year>$15,600</span></div>
+          <div class="out-row"><span>Over 10 years</span><span class="v" data-ten>$156,000</span></div>
+          <div class="out-row"><span>Added value if you sell*</span><span class="v" data-value>$223,000</span></div>
+          <p class="calc-note">Estimate only. Your real numbers come from the audit. *Buyers often price a building at a multiple of its yearly income. At a 7% cap rate, each $1 of yearly savings adds about $14 of value. If tenants pay their own bills, the monthly savings go to them; we’ll show you what that means for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="What we do" right="05" title="Everything under one contract." lede="From the first bill review to the last inspection, these are the jobs we take off your plate." />
+      <div class="caps" data-reveal>
+        {shortCaps.map((c, i) => (
+          <div class="cap">
+            <span class="mono">{String(i + 1).padStart(2, '0')} · {c.group}</span>
+            <p class="h4">{c.name}</p>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="btn-row mt-4" data-reveal>
+        <a href="/services/" class="btn ghost">See the full list of services <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL BAND -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="frame lift" data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));background:var(--card)">
+        <Photo name="install" class="fill" sizes="(min-width: 860px) 50vw, 100vw" />
+        <div style="padding:clamp(24px,3.4vw,48px);display:grid;align-content:center;gap:18px">
+          <span class="mono soft">Who does the work</span>
+          <p class="display h2" style="font-size:clamp(32px,3.8vw,54px)">Licensed, insured crews. One person to call.</p>
+          <p class="soft">Every job is done by licensed, insured trade crews, and permitted work is overseen by our Supervisor of Record. You never chase an electrician or a mechanical contractor. You call us.</p>
+          <ul class="checks">
+            <li>Permits, inspections and cleanup included</li>
+            <li>Work scheduled around tenants and opening hours</li>
+            <li>Old lamps recycled the way the law requires</li>
           </ul>
         </div>
-        <div class="dark col-span-full rounded-3xl p-6 shadow-lift md:col-span-4 md:p-8 lg:col-span-6">
-          <h3>With Vantage</h3>
-          <ul class="checks mt-5 text-[1.125rem] font-semibold">
-            {withVantage.map((item) => <li>{item}</li>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="Case studies" right="06" title="Real buildings. Real, documented results." lede="Public projects by other owners, checked by the U.S. Department of Energy and national labs. They show what’s realistic before you spend a dollar." />
+      <div class="cases">
+        {featured.map((c) => <CaseCard c={c} />)}
+      </div>
+      <div class="btn-row mt-4" data-reveal>
+        <a href="/case-studies/" class="btn ghost">See all {caseStudies.length} case studies <span class="arr">→</span></a>
+      </div>
+      <p class="small soft mt-2" data-reveal>These are not Vantage projects. Each links to its original source.</p>
+    </div>
+  </section>
+
+  <!-- ONE CONTRACT -->
+  <section class="section band">
+    <div class="wrap">
+      <SectionHead label="Why one contract" right="07" title="You already have a full-time job." />
+      <div class="card compare lift" data-reveal>
+        <div>
+          <span class="mono soft">Doing it yourself</span>
+          <p class="h3">Six jobs, all on you.</p>
+          <ul class="dashes">
+            <li>Figure out which upgrades actually pay</li>
+            <li>Find, vet and compare electricians and HVAC contractors</li>
+            <li>Chase rebates and fill out the applications</li>
+            <li>Pull permits and wait for inspectors</li>
+            <li>Keep up with city energy rules and deadlines</li>
+            <li>Check whether the savings ever showed up</li>
           </ul>
-          <p class="mt-6">We handle everything in the other list.</p>
-          <p class="mt-6"><a href="/contact/" class="btn w-full">{site.cta}</a></p>
+        </div>
+        <div>
+          <span class="mono">With Vantage</span>
+          <p class="h3">Two decisions. That’s it.</p>
+          <ul class="checks">
+            <li>Say yes to the audit</li>
+            <li>Pick a package</li>
+            <li>We plan, install, file and verify everything else</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section bg-wash">
-    <div class="wrap cols gap-y-8">
-      <h2 class="col-span-full lg:col-span-4">Common questions</h2>
-      <div class="faq col-span-full lg:col-span-8">
-        <details>
-          <summary>How does cutting energy use raise NOI?</summary>
-          <div class="answer-text">Net operating income is income minus operating expenses, and utilities are an operating expense. When the building uses less energy, expenses drop and NOI rises by the same amount. Because buildings are valued on NOI, lower utility costs also raise what the building is worth.</div>
-        </details>
-        <details>
-          <summary>What are city energy mandates?</summary>
-          <div class="answer-text">Many cities and some states require existing commercial and multifamily buildings to report their energy use, cut it, or both. They're often called benchmarking or building performance standards. The rules and deadlines vary by city, so we check what applies to your building.</div>
-        </details>
-        <details>
-          <summary>How do I know if my building is covered?</summary>
-          <div class="answer-text">Your city usually publishes which buildings are covered. If you'd rather not dig, <a href="/contact/">book a free savings check</a> and we'll look it up.</div>
-        </details>
+  <section class="section">
+    <div class="wrap grid12">
+      <div style="grid-column: 1 / -1" data-reveal>
+        <div class="sec-label mono"><span>Common questions</span><span>08</span></div>
+      </div>
+      <h2 class="display h2" style="grid-column: span 12; max-width: 12ch" data-reveal>Straight answers.</h2>
+      <div class="faq" style="grid-column: 1 / -1" data-reveal>
         <details>
           <summary>What does the free savings check include?</summary>
-          <div class="answer-text"><Ph text="what the free savings check includes and how long it takes" /></div>
+          <div class="a"><p>We look at your building, your utility bills if you share them, and any city energy rules that apply. Then we tell you where the savings probably are and whether a full audit is worth it. It costs nothing and you’re not committing to anything.</p></div>
+        </details>
+        <details>
+          <summary>What is an ASHRAE energy audit?</summary>
+          <div class="a"><p>ASHRAE is the engineering society that sets the standard method for energy audits. A Level 1 audit is a walk-through plus a bill review that finds the low-cost fixes. A Level 2 audit goes deeper: it measures equipment and works out the cost, savings and payback of each upgrade. We recommend the level that fits your building.</p></div>
+        </details>
+        <details>
+          <summary>How do lower bills put money in my pocket?</summary>
+          <div class="a"><p>Your income is rent minus operating costs, and utilities are one of the biggest operating costs. Cut the utility bill and that money stays with you every month. When you sell or refinance, buyers and lenders look at that higher income, so the building is worth more too.</p></div>
+        </details>
+        <details>
+          <summary>My tenants pay their own utilities. Is this still worth it?</summary>
+          <div class="a"><p>Sometimes. The monthly savings go to the tenants, but owners still gain: newer equipment that breaks less, spaces that are easier to lease, and meeting any city energy rule. Some leases also let owners recover part of the cost. We look at your leases and tell you straight whether it makes sense.</p></div>
         </details>
         <details>
           <summary>Who does the work?</summary>
-          <div class="answer-text">You sign one agreement with Vantage, and we plan and manage the project from start to finish. Work performed by licensed, insured contractors.</div>
+          <div class="a"><p>Licensed, insured trade crews, with permitted work overseen by our Supervisor of Record. You sign one contract with Vantage and deal only with us.</p></div>
         </details>
         <details>
-          <summary>My lights are already LED. Is there anything left to save?</summary>
-          <div class="answer-text">Often, yes. Heating, cooling, and kitchen equipment can be bigger costs than lighting. If your city has a mandate, you may also just need the paperwork. We check both.</div>
+          <summary>Will it disrupt my tenants or customers?</summary>
+          <div class="a"><p>We plan around your building. Lighting work can often be done after hours or over a weekend, and equipment swaps are scheduled ahead, not during a heat wave.</p></div>
         </details>
         <details>
-          <summary>What will it cost?</summary>
-          <div class="answer-text">It depends on the building, so we price it after the site walk. You get one price for the whole job. <Ph text="payment terms, if you want them stated here" /></div>
+          <summary>Do you handle rebates, permits and city paperwork?</summary>
+          <div class="a"><p>Yes. We find the incentives that apply, fill out the applications, pull permits, meet the inspectors, and file whatever your city requires.</p></div>
         </details>
         <details>
-          <summary>Are there incentives?</summary>
-          <div class="answer-text">We find the incentives currently available to your building and structure the project to make the most of them.</div>
+          <summary>What does it cost?</summary>
+          <div class="a"><p>The savings check is free. After the audit, every package comes with a fixed price, the yearly savings we expect and the payback, before you commit to anything.</p></div>
         </details>
         <details>
-          <summary>What if I can't meet my city's deadline?</summary>
-          <div class="answer-text">Some cities offer extensions or alternative paths. Your city decides whether to grant one. We can help you work out whether to ask.</div>
-        </details>
-        <details>
-          <summary>Is Vantage part of a city program?</summary>
-          <div class="answer-text">No. Vantage Energy is a private company and isn't affiliated with any city, state, or government program. Your city makes the final call on whether a building complies with its rules.</div>
+          <summary>Are the case studies your projects?</summary>
+          <div class="a"><p>No. They’re public projects by other building owners, documented by the U.S. Department of Energy, national labs and the owners themselves. We share them so you can see what’s realistic. Each one links to its source.</p></div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- Final call to action -->
-  <section class="dark plan-grid section" id="book">
-    <div class="wrap cols items-center gap-y-10">
-      <div class="col-span-full lg:col-span-6">
-        <h2>{site.cta}</h2>
-        <p class="lede mt-5 max-w-[36ch]">Tell us about the building. We look at where it can save and what your city requires, then get back to you.</p>
-        <p class="small mt-6 max-w-[40ch]">Rather start with a few questions? <a href="/find-your-path/" style="color: #f4f6f4;">Find your path</a></p>
-      </div>
-      <div class="col-span-full lg:col-span-6">
-        <div class="card card-lift p-5 md:p-8">
-          <BookingForm id="home" source="home" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <BookSection source="home" />
 </Base>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-calc]');
+    if (!root) return;
+    var bill = root.querySelector('[data-bill]');
+    var pct = root.querySelector('[data-pct]');
+    var pctOut = root.querySelector('[data-pct-out]');
+    var chips = root.querySelectorAll('[data-set]');
+    var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    var round = function (n, to) { return Math.round(n / to) * to; };
+    function calc() {
+      var b = parseFloat(String(bill.value).replace(/[^0-9.]/g, '')) || 0;
+      var p = parseInt(pct.value, 10) / 100;
+      var month = b * p;
+      pctOut.textContent = pct.value + '%';
+      root.querySelector('[data-month]').textContent = fmt(month);
+      root.querySelector('[data-year]').textContent = fmt(month * 12);
+      root.querySelector('[data-ten]').textContent = fmt(month * 120);
+      root.querySelector('[data-value]').textContent = fmt(round(month * 12 / 0.07, 1000));
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.set === pct.value)); });
+    }
+    bill.addEventListener('input', calc);
+    bill.addEventListener('blur', function () {
+      var b = parseFloat(String(bill.value).replace(/[^0-9.]/g, '')) || 0;
+      bill.value = Math.round(b).toLocaleString('en-US');
+    });
+    pct.addEventListener('input', calc);
+    chips.forEach(function (c) { c.addEventListener('click', function () { pct.value = c.dataset.set; calc(); }); });
+    calc();
+  })();
+</script>

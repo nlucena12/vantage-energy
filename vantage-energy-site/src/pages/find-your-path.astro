@@ -1,168 +1,161 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookingForm from '../components/BookingForm.astro';
-import PathMap from '../components/PathMap.astro';
-import data from '../data/find-your-path.json';
-import { site } from '../data/site.js';
-
-const { questions, results, meta } = data;
+import data from '../data/savings-check.json';
+const { questions } = data;
 const total = questions.length;
-
-// Where "Back" goes when JavaScript is off: the question that leads here.
-const parentOf = {};
-questions.forEach((q) => q.answers.forEach((a) => { parentOf[a.goto] ??= q.id; }));
-
 ---
-<Base
-  title="Find your path"
-  description="Answer a few questions to see which upgrades can cut your building's utility costs and meet your city's energy mandates."
->
-  <div class="dark plan-grid">
-    <div class="wrap pb-28 pt-8 md:pb-32 md:pt-12">
-      <h1 class="text-[1.75rem] md:text-[2.25rem]">Find your path</h1>
-      <p class="mt-2 max-w-[48ch]">Answer up to {total} questions. See which upgrades fit your building and what we would handle.</p>
+<Base title="1-minute savings check" description="Answer six quick questions about your office or retail building and see where it’s likely losing money on energy, and which savings package fits." dock={false}>
+  <section class="page-hero" style="padding-bottom: 32px">
+    <div class="wrap">
+      <div class="hero-top mono"><span>Savings check</span><span>{total} questions · about a minute</span></div>
+      <h1 class="display h1" style="max-width: 14ch">Where is your building losing money?</h1>
+      <p class="lede">Answer {total} quick questions. You’ll see where we’d look first and which package usually fits. No email needed to see your result.</p>
     </div>
-  </div>
+  </section>
 
-  <section class="wrap -mt-20 pb-16 md:-mt-24 md:pb-24">
-    <div class="cols items-start gap-y-8">
-      <div class="card card-lift col-span-full p-5 md:p-9 lg:col-span-7" data-flow>
+  <section class="section" style="padding-top: 16px">
+    <div class="wrap quiz-grid">
+      <div class="ticket quiz lift" data-quiz>
+        <noscript><p>This check needs JavaScript. You can still <a class="link" href="/contact/">book a free savings check</a> and we’ll do it for you.</p></noscript>
+
         {questions.map((q, i) => (
-          <section id={q.id} data-step data-kind="question" aria-labelledby={`${q.id}-h`}>
-            <ol class="progress" aria-hidden="true">
-              {questions.map((_, k) => <li class:list={[k < i && 'is-done', k === i && 'is-now']}></li>)}
-            </ol>
-            <div class="mt-3 flex min-h-11 items-center justify-between gap-4 text-[0.9688rem]">
-              <span class="font-semibold text-soft">Question {i + 1} of {total}</span>
-              {parentOf[q.id] && <a href={`#${parentOf[q.id]}`} class="back-link" data-back>Back</a>}
+          <div class="q" role="group" aria-labelledby={`q-${q.id}`} data-q={q.id} hidden={i !== 0}>
+            <div class="q-top mono">
+              <span>Question {i + 1} of {total}</span>
+              {i > 0 && <button type="button" class="q-back" data-back>← Back</button>}
             </div>
-            <h2 id={`${q.id}-h`} tabindex="-1" class="mt-3 max-w-[20ch] text-[1.875rem] md:text-[2.5rem]">{q.text}</h2>
-            {q.hint && <p class="measure mt-4 text-soft">{q.hint}</p>}
-            <ul class="mt-7 grid gap-2.5">
-              {q.answers.map((a) => (
-                <li><a class="answer" href={`#${a.goto}`}>{a.label}</a></li>
+            <div class="q-bar" aria-hidden="true"><i style={`width:${(i / total) * 100}%`}></i></div>
+            <h2 class="display q-title" id={`q-${q.id}`} tabindex="-1">{q.text}</h2>
+            {q.hint && <p class="soft mt-1">{q.hint}</p>}
+            <div class="q-answers">
+              {q.answers.map((a, k) => (
+                <button type="button" class="q-ans" data-key={a.key} data-label={a.label}>
+                  <span class="mono">{String.fromCharCode(65 + k)}</span>{a.label}
+                </button>
               ))}
-            </ul>
-          </section>
+            </div>
+          </div>
         ))}
 
-        {results.map((r) => (
-          <section id={r.id} data-step data-kind="result" aria-labelledby={`${r.id}-h`}>
-            <div class="flex min-h-11 items-center justify-between gap-4 text-[0.9688rem]">
-              <span class="chip">Your result</span>
-              <a href={`#${parentOf[r.id] ?? data.start}`} class="back-link" data-back>Back</a>
-            </div>
-            <h2 id={`${r.id}-h`} tabindex="-1" class="mt-4 max-w-[18ch] text-[1.875rem] md:text-[2.5rem]">{r.title}</h2>
-            <div class="measure mt-5 grid gap-3">
-              {r.body.map((p) => <p>{p}</p>)}
-            </div>
-            <div class="mt-7 rounded-2xl bg-wash p-5 md:p-6">
-              <h3>What we handle for you</h3>
-              <ul class="checks mt-4">
-                {r.handle.map((item) => <li>{item}</li>)}
-              </ul>
-            </div>
-            <p class="mt-7">
-              <a class="btn w-full md:w-auto" href="#book" data-book>{site.cta}</a>
-            </p>
-            {r.showExtensionLink && (
-              <p class="small measure mt-6 text-soft">{meta.extensionText}</p>
-            )}
-            <p class="small mt-4 font-semibold"><a href={`#${data.start}`}>Start over</a></p>
-          </section>
-        ))}
+        <div class="q-result" data-result hidden>
+          <div class="q-top mono"><span>Your result</span><button type="button" class="q-back" data-restart>Start over</button></div>
+          <div class="q-bar" aria-hidden="true"><i style="width:100%"></i></div>
+          <p class="mono soft mt-3">Your likely starting point</p>
+          <h2 class="display q-title" tabindex="-1" data-r-pkg></h2>
+          <p class="lede mt-2" data-r-why></p>
+          <span class="mono label">Where we’d look first</span>
+          <ul class="checks" data-r-look></ul>
+          <div class="cs-mean mt-3"><span class="mono">Who keeps the savings</span><p data-r-bills></p></div>
+          <p class="mt-3" data-r-rules></p>
+          <p class="mt-1 soft" data-r-size></p>
+          <div class="btn-row mt-4">
+            <a href="#book" class="btn">Get my free savings check <span class="arr">→</span></a>
+            <a href="/case-studies/" class="btn ghost">See similar buildings</a>
+          </div>
+          <p class="small soft mt-2">General guidance only. Your audit decides the real plan.</p>
+        </div>
       </div>
 
-      <div class="card card-lift col-span-full p-5 md:p-8 lg:col-span-5 lg:p-7" id="book" data-booking>
-        <h2 class="text-[1.5rem] md:text-[1.75rem]" tabindex="-1">{site.cta}</h2>
-        <p class="mb-5 mt-3 text-soft">Tell us about the building. We look at where it can save and what your city requires, then get back to you.</p>
-        <BookingForm id="path" source="find-your-path" stacked />
-      </div>
+      <aside class="card workorder" id="book" data-dock-hide>
+        <div class="workorder-head mono"><span>Work order</span><span>Free savings check</span></div>
+        <p class="h4" style="margin-bottom: 14px">Want real numbers for your building?</p>
+        <BookingForm id="quiz" source="savings-check" />
+      </aside>
     </div>
-
-    <details class="mt-10">
-      <summary class="map-toggle">See the whole map</summary>
-      <div class="mt-6">
-        <p class="small mb-5" data-js-only>
-          <span class="mr-2 inline-block h-2.5 w-7 border-y-2 border-ink bg-tag align-middle"></span>Yellow marks the path you've taken so far.
-        </p>
-        <PathMap variant="compact" class="lg:hidden" />
-        <PathMap variant="wide" class="hidden lg:block" />
-      </div>
-    </details>
-
-    <p class="small measure mt-10 border-t border-rule pt-6 text-soft">
-      {meta.footnote}
-    </p>
   </section>
 </Base>
 
-<script>
-  import data from '../data/find-your-path.json';
+<style is:global>
+  .quiz-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 960px) { .quiz-grid { grid-template-columns: minmax(0, 1fr); } }
+  .quiz { padding: clamp(22px, 3.4vw, 40px); min-height: 420px; }
+  .q { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--ink-2); min-height: 36px; }
+  .q-back { background: none; border: 0; padding: 6px 0; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .q-bar { height: 8px; margin: 10px 0 26px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--paper); }
+  .q-bar i { display: block; height: 100%; background: var(--accent); transition: width .3s var(--ease); }
+  .q-title { font-size: clamp(32px, 3.8vw, 52px); padding: 0; float: none; width: 100%; }
+  .q-title:focus { outline: none; }
+  .q-answers { display: grid; gap: 10px; margin-top: 26px; }
+  .q-ans { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; text-align: left; background: #fffdf8; border: 2px solid var(--ink); border-radius: 6px; font: 600 18px/1.25 var(--font-sans); color: var(--ink); cursor: pointer; transition: transform .12s var(--ease), box-shadow .12s var(--ease), background .12s; }
+  .q-ans .mono { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--card); }
+  .q-ans:hover, .q-ans:focus-visible { background: var(--accent); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .q-result .label { display: block; margin: 26px 0 12px; color: var(--ink-2); }
+  .q-result .cs-mean { padding: 16px 18px; background: var(--accent); border: 2px solid var(--ink); border-radius: 4px; }
+  .q-result .cs-mean p { margin-top: 6px; }
+</style>
 
-  const steps = [...document.querySelectorAll('[data-step]')];
-  const byId = Object.fromEntries(steps.map((s) => [s.id, s]));
-  const booking = document.querySelector('[data-booking]');
-  const kids = Object.fromEntries(data.questions.map((q) => [q.id, q.answers.map((a) => a.goto)]));
-  const resultTitle = Object.fromEntries(data.results.map((r) => [r.id, r.title]));
-  let trail = [];
+<script type="application/json" id="quiz-data" set:html={JSON.stringify({ results: data.results })} />
+<script is:inline>
+  (function () {
+    var data = JSON.parse(document.getElementById('quiz-data').textContent);
+    var root = document.querySelector('[data-quiz]');
+    var steps = Array.prototype.slice.call(root.querySelectorAll('[data-q]'));
+    var result = root.querySelector('[data-result]');
+    var picks = {};
+    var labels = {};
+    var order = steps.map(function (s) { return s.dataset.q; });
 
-  // Shortest route from the first question to any screen (used when someone lands on a link).
-  function routeTo(target) {
-    const queue = [[data.start]];
-    while (queue.length) {
-      const route = queue.shift();
-      const last = route[route.length - 1];
-      if (last === target) return route;
-      (kids[last] || []).forEach((next) => queue.push([...route, next]));
+    function show(el) {
+      steps.forEach(function (s) { s.hidden = true; });
+      result.hidden = true;
+      el.hidden = false;
+      var t = el.querySelector('.q-title');
+      if (t) t.focus({ preventScroll: true });
+      var top = root.getBoundingClientRect().top + window.scrollY - 110;
+      if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
     }
-    return [target];
-  }
 
-  function show(id, moveFocus) {
-    const step = byId[id];
-    if (!step) return;
-
-    const at = trail.indexOf(id);
-    if (at > -1) trail = trail.slice(0, at + 1);
-    else if (trail.length && (kids[trail[trail.length - 1]] || []).includes(id)) trail.push(id);
-    else trail = routeTo(id);
-
-    steps.forEach((s) => { s.hidden = s !== step; });
-    const isResult = step.dataset.kind === 'result';
-    booking.hidden = !isResult;
-    document.querySelectorAll('[data-path-result]').forEach((field) => { field.value = isResult ? resultTitle[id] : ''; });
-
-    const back = step.querySelector('[data-back]');
-    if (back && trail.length > 1) back.setAttribute('href', '#' + trail[trail.length - 2]);
-
-    const onNodes = new Set(trail);
-    const onEdges = new Set(trail.slice(1).map((node, i) => trail[i] + '>' + node));
-    document.querySelectorAll('[data-map] [data-node]').forEach((el) => el.classList.toggle('on', onNodes.has(el.dataset.node)));
-    document.querySelectorAll('[data-map] [data-edge]').forEach((el) => el.classList.toggle('on', onEdges.has(el.dataset.edge)));
-
-    const heading = step.querySelector('h2');
-    document.title = heading.textContent.trim() + ' | Find your path | Vantage Energy';
-    if (moveFocus) {
-      const top = document.querySelector('[data-flow]').getBoundingClientRect().top + window.scrollY - 84;
-      if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
-      heading.focus({ preventScroll: true });
-    }
-  }
-
-  const current = () => (byId[location.hash.slice(1)] ? location.hash.slice(1) : data.start);
-  window.addEventListener('hashchange', () => {
-    if (byId[location.hash.slice(1)] || location.hash === '') show(current(), true);
-  });
-  show(current(), false);
-
-  // "Book a free savings check" on a result jumps to the form without leaving the result.
-  document.querySelectorAll('[data-book]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      booking.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-      booking.querySelector('input:not([type="hidden"]):not([tabindex="-1"])').focus({ preventScroll: true });
+    root.addEventListener('click', function (e) {
+      var ans = e.target.closest('.q-ans');
+      var back = e.target.closest('[data-back]');
+      var restart = e.target.closest('[data-restart]');
+      if (ans) {
+        var step = ans.closest('[data-q]');
+        picks[step.dataset.q] = ans.dataset.key;
+        labels[step.dataset.q] = ans.dataset.label;
+        var i = order.indexOf(step.dataset.q);
+        if (i < order.length - 1) show(steps[i + 1]); else finish();
+      } else if (back) {
+        var cur = back.closest('[data-q]');
+        var j = order.indexOf(cur.dataset.q);
+        if (j > 0) show(steps[j - 1]);
+      } else if (restart) {
+        picks = {}; labels = {};
+        show(steps[0]);
+      }
     });
-  });
+
+    function finish() {
+      var r = data.results;
+      var hvac = picks.hvac, lights = picks.lights, rules = picks.rules;
+      var pkg = '1';
+      if (hvac === 'hvac-old' || hvac === 'hvac-mid') pkg = '2';
+      if (hvac === 'hvac-old' && rules === 'rules-yes') pkg = '3';
+      if (pkg === '1' && lights === 'lights-led' && (hvac === 'hvac-unknown')) pkg = '2';
+
+      var look = [r.look[lights], r.look[hvac], r.look[picks.type]].filter(Boolean);
+
+      result.querySelector('[data-r-pkg]').textContent = r.packages[pkg].name;
+      result.querySelector('[data-r-why]').textContent = r.packages[pkg].why;
+      var ul = result.querySelector('[data-r-look]');
+      ul.innerHTML = '';
+      look.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      result.querySelector('[data-r-bills]').textContent = r.bills[picks.bills] || '';
+      result.querySelector('[data-r-rules]').textContent = r.rules[rules] || '';
+      result.querySelector('[data-r-size]').textContent = r.size[picks.size] || '';
+
+      // Send the answers along with the booking form.
+      var summary = order.map(function (k) { return k + ': ' + (labels[k] || '-'); }).join(' | ') + ' | suggested: ' + r.packages[pkg].name;
+      document.querySelectorAll('[data-quiz-answers]').forEach(function (f) { f.value = summary; });
+
+      steps.forEach(function (s) { s.hidden = true; });
+      result.hidden = false;
+      var t = result.querySelector('.q-title');
+      if (t) t.focus({ preventScroll: true });
+      var top = root.getBoundingClientRect().top + window.scrollY - 110;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  })();
 </script>

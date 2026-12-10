@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Request received" description="We received your request for a free savings check.">
-  <section class="dark plan-grid">
-    <div class="wrap py-24 md:py-36">
-      <h1 class="max-w-[14ch]">We got your request.</h1>
-      <p class="lede mt-6 max-w-[44ch]">We'll look up your building, where it can save, and what your city requires, then get back to you.</p>
-      <p class="mt-9"><a href="/" class="btn">Back to the homepage</a></p>
+<Base title="Request received" description="We received your request for a free savings check." dock={false}>
+  <section class="page-hero section">
+    <div class="wrap">
+      <div class="hero-top mono"><span>Request received</span><span>✓</span></div>
+      <h1 class="display h1" style="max-width: 12ch">Got it. <span class="hl"><i></i><span>We’re on it.</span></span></h1>
+      <p class="lede">We’ll look up your building, read through what you sent, and get back to you with what we find.</p>
+      <div class="btn-row mt-4">
+        <a href="/case-studies/" class="btn">Read the case studies <span class="arr">→</span></a>
+        <a href="/" class="btn ghost">Back to the homepage</a>
+      </div>
     </div>
   </section>
 </Base>
