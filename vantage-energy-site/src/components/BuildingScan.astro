@@ -12,6 +12,7 @@ const SCAN_START = 0.5, SCAN_DUR = 3.4;
 
 const P = (x, y, z) => [(x - y) * c * s + ox, (x + y) * sn * s - z * s + oy];
 const pts = (arr) => arr.map((p) => P(...p).map((n) => n.toFixed(1)).join(',')).join(' ');
+const mid = (arr) => { const q = arr.map((p) => P(...p)); return [q.reduce((a, b) => a + b[0], 0) / q.length, q.reduce((a, b) => a + b[1], 0) / q.length].map((n) => n.toFixed(0)); };
 const at = (z) => (SCAN_START + SCAN_DUR * Math.min(1, z / H)).toFixed(2) + 's';
 
 const faceA = pts([[0, D, 0], [W, D, 0], [W, D, H], [0, D, H]]);
@@ -30,19 +31,20 @@ const rules = floorZ.flatMap((z) => [
 
 // Windows
 const wins = [];
+const win = (arr, d, b) => { const m = mid(arr); wins.push({ p: pts(arr), d, b, cx: m[0], cy: m[1] }); };
 // Ground floor storefronts
-[0.6, 4.4, 8.2].forEach((x) => wins.push({ p: pts([[x, D, 0.3], [x + 3.2, D, 0.3], [x + 3.2, D, 1.95], [x, D, 1.95]]), d: at(1), b: false }));
-[0.5, 3.8].forEach((y) => wins.push({ p: pts([[W, y, 0.3], [W, y + 2.7, 0.3], [W, y + 2.7, 1.95], [W, y, 1.95]]), d: at(1), b: true }));
+[0.6, 4.4, 8.2].forEach((x) => win([[x, D, 0.3], [x + 3.2, D, 0.3], [x + 3.2, D, 1.95], [x, D, 1.95]], at(1), false));
+[0.5, 3.8].forEach((y) => win([[W, y, 0.3], [W, y + 2.7, 0.3], [W, y + 2.7, 1.95], [W, y, 1.95]], at(1), true));
 // Upper floors
 for (let f = 0; f < FLOORS; f++) {
   const z0 = G + f * FH, z1 = z0 + 0.45, z2 = z0 + FH - 0.38, d = at(z0 + FH / 2);
   for (let i = 0; i < 8; i++) {
     const x = 0.25 + i * 1.5;
-    wins.push({ p: pts([[x, D, z1], [x + 1, D, z1], [x + 1, D, z2], [x, D, z2]]), d, b: false });
+    win([[x, D, z1], [x + 1, D, z1], [x + 1, D, z2], [x, D, z2]], d, false);
   }
   for (let i = 0; i < 4; i++) {
     const y = 0.3 + i * 1.75;
-    wins.push({ p: pts([[W, y, z1], [W, y + 1.15, z1], [W, y + 1.15, z2], [W, y, z2]]), d, b: true });
+    win([[W, y, z1], [W, y + 1.15, z1], [W, y + 1.15, z2], [W, y, z2]], d, true);
   }
 }
 
@@ -68,7 +70,7 @@ const leads = [
 ];
 const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from[0] + (l.to[0] - l.from[0]) * 0.55).toFixed(1)},${l.to[1]} L${l.to[0]},${l.to[1]}`;
 ---
-<figure class="scan" aria-label="Illustration of an office building being scanned for wasted energy. Windows and rooftop units change from amber, meaning wasted energy, to blue, meaning upgraded.">
+<figure class="scan" data-scan aria-label="Illustration of an office building being scanned for wasted energy. Windows and rooftop units change from amber, meaning wasted energy, to blue, meaning upgraded.">
   <svg viewBox="0 0 700 640" aria-hidden="true">
     <defs>
       <radialGradient id="amberGlow" cx="50%" cy="55%" r="50%">
@@ -79,6 +81,10 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
         <stop offset="0" stop-color="#5fd4e8" stop-opacity=".22" />
         <stop offset="1" stop-color="#5fd4e8" stop-opacity="0" />
       </radialGradient>
+      <radialGradient id="torch" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffcf6b" stop-opacity=".35" />
+        <stop offset="1" stop-color="#ffcf6b" stop-opacity="0" />
+      </radialGradient>
     </defs>
     <ellipse cx="370" cy="605" rx="300" ry="60" fill="url(#floorGlow)" />
     <ellipse class="halo" cx="355" cy="340" rx="280" ry="300" fill="url(#amberGlow)" />
@@ -87,7 +93,7 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
     <polygon class="face-b" points={faceB} />
     <polygon class="face-t" points={top} />
     {rules.map(([a, b]) => <line class="rule" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}
-    {wins.map((w) => <polygon class:list={['w', w.b && 'b']} points={w.p} style={`--d:${w.d}`} />)}
+    {wins.map((w) => <polygon class:list={['w', w.b && 'b']} points={w.p} data-c={`${w.cx},${w.cy}`} style={`--d:${w.d}`} />)}
 
     {rtus.map((r) => (
       <g>
@@ -102,6 +108,7 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
     <line class="edge" x1={corner[0][0]} y1={corner[0][1]} x2={corner[1][0]} y2={corner[1][1]} />
     {topEdges.map(([a, b]) => <line class="edge" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}
 
+    <circle class="torch" r="120" cx="-200" cy="-200" fill="url(#torch)" />
     <g class="plane" style={`--rise:${rise}`}><polygon points={plane} /></g>
 
     {leads.map((l) => (
@@ -114,22 +121,59 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
 
   <div class="callout" style={`left:75%;top:2%;width:25%;--d:${leads[0].d}`}>
     <span class="fig">57%</span>
-    <strong>Rooftop units</strong>
-    Average cut in electricity after adding smart controls, in a national-lab field test.
+    <p>less electricity used by rooftop heating and cooling units after a controls upgrade</p>
+    <span class="src">PNNL field test, 66 units</span>
   </div>
   <div class="callout" style={`left:0;top:32%;width:25%;--d:${leads[1].d}`}>
     <span class="fig">59%</span>
-    <strong>Lighting</strong>
-    Less lighting energy after LED fixtures and sensors in a Denver office building.
+    <p>less energy spent on lighting after new LED fixtures and sensors</p>
+    <span class="src">Denver federal office building, U.S. DOE</span>
   </div>
   <div class="callout" style={`left:75%;top:60%;width:25%;--d:${leads[2].d}`}>
     <span class="fig">Up to 30%</span>
-    <strong>Whole building</strong>
-    Share of a commercial building’s energy that is often wasted.
+    <p>of a commercial building’s energy is often wasted</p>
+    <span class="src">ENERGY STAR</span>
   </div>
 </figure>
 <ul class="scan-facts">
-  <li><b>57%</b> average cut in rooftop-unit electricity with smart controls</li>
-  <li><b>59%</b> less lighting energy after LED and sensors</li>
+  <li><b>57%</b> less electricity used by rooftop units after a controls upgrade</li>
+  <li><b>59%</b> less energy spent on lighting after LED fixtures and sensors</li>
   <li><b>Up to 30%</b> of a building’s energy is often wasted</li>
 </ul>
+
+<script is:inline>
+  // After the intro scan, lights near the pointer switch on.
+  (function () {
+    var fig = document.querySelector('[data-scan]');
+    if (!fig) return;
+    var svg = fig.querySelector('svg');
+    var torch = fig.querySelector('.torch');
+    var wins = Array.prototype.map.call(fig.querySelectorAll('.w'), function (el) {
+      var c = el.getAttribute('data-c').split(',');
+      return { el: el, x: +c[0], y: +c[1], g: 0 };
+    });
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ready = false;
+    setTimeout(function () { fig.classList.add('done'); ready = true; }, reduce ? 0 : 4300);
+    var R = 125, frame = null, pt = null;
+    function paint() {
+      frame = null;
+      wins.forEach(function (w) {
+        var g = 0;
+        if (pt) { var d = Math.hypot(w.x - pt.x, w.y - pt.y); g = d < R ? Math.pow(1 - d / R, 0.7) : 0; }
+        if (Math.abs(g - w.g) > 0.02 || (g === 0 && w.g !== 0)) { w.g = g; w.el.style.setProperty('--g', g.toFixed(2)); }
+      });
+    }
+    function toSvg(e) {
+      var r = svg.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * 700 / r.width, y: (e.clientY - r.top) * 640 / r.height };
+    }
+    fig.addEventListener('pointermove', function (e) {
+      if (!ready) { fig.classList.add('done'); ready = true; }
+      pt = toSvg(e);
+      torch.setAttribute('cx', pt.x); torch.setAttribute('cy', pt.y); fig.classList.add('hover');
+      if (!frame) frame = requestAnimationFrame(paint);
+    });
+    fig.addEventListener('pointerleave', function () { pt = null; fig.classList.remove('hover'); if (!frame) frame = requestAnimationFrame(paint); });
+  })();
+</script>

@@ -1,26 +1,30 @@
 ---
-import { packages, alwaysIncluded } from '../data/offer.js';
+import { packages } from '../data/offer.js';
+const rows = [
+  { k: 'cost', label: 'Upfront cost' },
+  { k: 'savings', label: 'Yearly savings' },
+  { k: 'payback', label: 'Time to pay back' },
+];
 ---
 <div class="tiers">
   {packages.map((p) => (
     <article class:list={['tier', p.featured && 'featured']}>
       {p.featured && <span class="badge">Most common</span>}
-      <div class="depth" aria-label={`Upgrade depth ${p.depth} of 3`}>{[1, 2, 3].map((i) => <i class:list={[i <= p.depth && 'on']}></i>)}</div>
-      <h3 class="h3">Package {p.n}: {p.name}</h3>
+      <p class="tier-n">Package {p.n}</p>
+      <h3 class="h3">{p.name}</h3>
       <p class="for">{p.for}</p>
       <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
-      <div class="eg">
-        <p>Example: a 40,000 sq ft office, before incentives</p>
-        <dl>
-          <div><dt>Cost</dt><dd>{p.eg.cost}</dd></div>
-          <div><dt>Saves a year</dt><dd class="save">{p.eg.saves}</dd></div>
-          <div><dt>Pays back</dt><dd>{p.eg.payback}</dd></div>
-        </dl>
-      </div>
+      <dl class="gauge">
+        {rows.map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>
+              <span class="bars" aria-hidden="true">{[1, 2, 3].map((i) => <i class:list={[i <= p.depth && 'on', r.k === 'savings' ? 'g' : 'a']}></i>)}</span>
+              {p.profile[r.k]}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </article>
   ))}
-</div>
-<div class="tiers-note">
-  <div class="inc">{alwaysIncluded.map((i) => <span>{i}</span>)}</div>
-  <span>Example figures are illustrative. Your audit sets the real numbers.</span>
 </div>

@@ -7,7 +7,7 @@ import Packages from '../components/Packages.astro';
 import CaseCard from '../components/CaseCard.astro';
 import BookSection from '../components/BookSection.astro';
 import { site } from '../data/site.js';
-import { services } from '../data/offer.js';
+import { services, endUses } from '../data/offer.js';
 import { caseStudies, featuredCases } from '../data/case-studies.js';
 
 const featured = featuredCases.map((s) => caseStudies.find((c) => c.slug === s));
@@ -62,82 +62,64 @@ const shortCaps = [
   <section class="section dark">
     <div class="wrap">
       <div class="head">
-        <h2 class="display h2">Three packages, priced side by side.</h2>
-        <p class="lede">Every fix the audit finds lands in one of three packages, from quick wins to a whole-building upgrade. You see the cost, savings and payback of each before you commit.</p>
+        <h2 class="display h2">Three packages. You choose how far to go.</h2>
+        <p class="lede">Every fix the audit finds lands in one of three packages, from quick wins to a whole-building upgrade. Your audit puts a real price, yearly savings and payback on each before you commit to anything.</p>
       </div>
       <Packages />
     </div>
   </section>
 
-  <!-- Building types -->
-  <section class="section">
+  <!-- Bill breakdown -->
+  <section class="section dark xray-sec">
+    <div class="grid-bg"></div>
     <div class="wrap">
       <div class="head">
-        <h2 class="display h2">Built for office buildings and retail space.</h2>
-        <p class="lede">Both waste energy in predictable places. We know where to look.</p>
+        <h2 class="display h2">See where your bill goes, and what each package takes out of it.</h2>
+        <p class="lede">Type in your monthly utility bill. Pick a package. Watch the money you stop spending turn into money you keep.</p>
       </div>
-      <div class="types">
-        <article class="type">
-          <Photo name="office" sizes="(min-width: 860px) 50vw, 100vw" />
-          <div class="type-body">
-            <h3 class="h3">Office buildings</h3>
-            <p>Offices are full for part of the week, but the building often runs far longer. That gap is money.</p>
-            <ul>
-              <li>Old fluorescent ceiling panels on all day</li>
-              <li>Heating and cooling running at night and on weekends</li>
-              <li>Rooftop units older than the current lease</li>
-              <li>Fresh air set for a full floor, every day</li>
-            </ul>
+      <div class="xray" data-xray>
+        <div class="xray-top">
+          <label class="xray-bill">
+            <span>Your monthly utility bill</span>
+            <span class="money"><span>$</span><input type="text" inputmode="numeric" value="6,500" data-bill aria-label="Monthly utility bill in dollars" /></span>
+          </label>
+          <div class="seg" role="radiogroup" aria-label="Package">
+            <button type="button" role="radio" aria-checked="true" data-p="0">Today</button>
+            <button type="button" role="radio" aria-checked="false" data-p="1">Package 1</button>
+            <button type="button" role="radio" aria-checked="false" data-p="2">Package 2</button>
+            <button type="button" role="radio" aria-checked="false" data-p="3">Package 3</button>
           </div>
-        </article>
-        <article class="type">
-          <Photo name="storefront" sizes="(min-width: 860px) 50vw, 100vw" />
-          <div class="type-body">
-            <h3 class="h3">Retail space</h3>
-            <p>Shops need light and comfort to sell. They don’t need to pay for it twice.</p>
-            <ul>
-              <li>Sales-floor lighting on from open to close, and after</li>
-              <li>Parking lot, canopy and sign lights on all night</li>
-              <li>Rooftop units working against open doors</li>
-              <li>Shared meters in strip centers that no one watches</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+        </div>
 
-  <!-- Calculator -->
-  <section class="section dark">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="display h2">Every dollar you stop paying the utility stays with you.</h2>
-        <p class="lede">Lower bills mean more of each month’s rent is yours. Buyers and lenders value a building on what it earns, so it’s worth more too.</p>
-      </div>
-      <div class="meter" data-calc>
-        <div class="meter-in">
-          <div>
-            <label for="bill">Monthly utility bills</label>
-            <div class="money"><span>$</span><input id="bill" type="text" inputmode="numeric" value="6,500" data-bill aria-describedby="bill-hint" /></div>
-            <p id="bill-hint" class="tiny soft mt-1">Electric and gas for the whole building, on average.</p>
-          </div>
-          <div>
-            <label for="cut">Cut from upgrades <output for="cut" data-pct-out>20%</output></label>
-            <input id="cut" type="range" min="5" max="45" step="5" value="20" data-pct />
-            <div class="presets" role="group" aria-label="Example levels">
-              <button type="button" data-set="10" aria-pressed="false">10%</button>
-              <button type="button" data-set="20" aria-pressed="true">20%</button>
-              <button type="button" data-set="35" aria-pressed="false">35%</button>
+        <div class="xray-bar" aria-hidden="true">
+          {endUses.map((u) => (
+            <div class="seg-u" style={`flex:${u.share}`} data-u={u.key}>
+              <i class="spend"></i><i class="saved"></i>
             </div>
+          ))}
+        </div>
+
+        <div class="xray-grid">
+          <table class="xray-table">
+            <thead><tr><th scope="col">Where it goes</th><th scope="col">Today</th><th scope="col">After</th><th scope="col">Saved</th></tr></thead>
+            <tbody>
+              {endUses.map((u) => (
+                <tr data-row={u.key}>
+                  <th scope="row"><i class={`sw sw-${u.key}`}></i>{u.name}</th>
+                  <td data-before>$0</td><td data-after>$0</td><td class="save" data-saved>0%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div class="xray-out" aria-live="polite">
+            <p class="xo-label">You keep every month</p>
+            <p class="xo-big" data-keep>$0</p>
+            <div class="xo-row"><span>Every year</span><b data-year>$0</b></div>
+            <div class="xo-row"><span>Bill cut</span><b data-pct>0%</b></div>
+            <div class="xo-row"><span>Added building value*</span><b data-value>$0</b></div>
           </div>
         </div>
-        <div class="meter-out" aria-live="polite">
-          <div class="read main"><span>You keep every month</span><span class="v" data-month>$1,300</span></div>
-          <div class="read"><span>Every year</span><span class="v" data-year>$15,600</span></div>
-          <div class="read"><span>Over 10 years</span><span class="v" data-ten>$156,000</span></div>
-          <div class="read"><span>Added value if you sell</span><span class="v" data-value>$223,000</span></div>
-          <p class="meter-note">Estimate only; your audit sets the real numbers. Building value assumes a 7% cap rate, so each $1 of yearly savings adds about $14 of value. If tenants pay their own bills, the monthly savings go to them.</p>
-        </div>
+        <p class="xray-note">How an average U.S. office uses energy, from the U.S. Energy Information Administration (2018). Package cuts are illustrative and in line with the <a class="link" href="/case-studies/">case studies</a>; your audit sets the real numbers. *At a 7% cap rate, each $1 of yearly savings adds about $14 of value. If tenants pay their own bills, the monthly savings go to them.</p>
       </div>
     </div>
   </section>
@@ -209,32 +191,61 @@ const shortCaps = [
   <BookSection source="home" />
 </Base>
 
-<script is:inline>
+<script is:inline define:vars={{ uses: endUses }}>
   (function () {
-    var root = document.querySelector('[data-calc]');
+    var root = document.querySelector('[data-xray]');
     if (!root) return;
     var bill = root.querySelector('[data-bill]');
-    var pct = root.querySelector('[data-pct]');
-    var pctOut = root.querySelector('[data-pct-out]');
-    var chips = root.querySelectorAll('[data-set]');
+    var btns = root.querySelectorAll('[data-p]');
+    var pkg = 0, shown = 0, raf = null;
     var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-    function calc() {
-      var b = parseFloat(String(bill.value).replace(/[^0-9.]/g, '')) || 0;
-      var month = b * parseInt(pct.value, 10) / 100;
-      pctOut.textContent = pct.value + '%';
-      root.querySelector('[data-month]').textContent = fmt(month);
-      root.querySelector('[data-year]').textContent = fmt(month * 12);
-      root.querySelector('[data-ten]').textContent = fmt(month * 120);
-      root.querySelector('[data-value]').textContent = fmt(Math.round(month * 12 / 0.07 / 1000) * 1000);
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.set === pct.value)); });
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function total() { return parseFloat(String(bill.value).replace(/[^0-9.]/g, '')) || 0; }
+    function render() {
+      var b = total(), keep = 0;
+      uses.forEach(function (u) {
+        var before = b * u.share, cut = u.cut[pkg], after = before * (1 - cut);
+        keep += before - after;
+        var seg = root.querySelector('[data-u="' + u.key + '"]');
+        seg.querySelector('.spend').style.flexGrow = 1 - cut;
+        seg.querySelector('.saved').style.flexGrow = cut;
+        var row = root.querySelector('[data-row="' + u.key + '"]');
+        row.querySelector('[data-before]').textContent = fmt(before);
+        row.querySelector('[data-after]').textContent = fmt(after);
+        row.querySelector('[data-saved]').textContent = Math.round(cut * 100) + '%';
+      });
+      root.querySelector('[data-year]').textContent = fmt(keep * 12);
+      root.querySelector('[data-pct]').textContent = (b ? Math.round(keep / b * 100) : 0) + '%';
+      root.querySelector('[data-value]').textContent = fmt(Math.round(keep * 12 / 0.07 / 1000) * 1000);
+      count(keep);
     }
-    bill.addEventListener('input', calc);
-    bill.addEventListener('blur', function () {
-      var b = parseFloat(String(bill.value).replace(/[^0-9.]/g, '')) || 0;
-      bill.value = Math.round(b).toLocaleString('en-US');
-    });
-    pct.addEventListener('input', calc);
-    chips.forEach(function (c) { c.addEventListener('click', function () { pct.value = c.dataset.set; calc(); }); });
-    calc();
+    function count(to) {
+      var el = root.querySelector('[data-keep]');
+      if (reduce) { shown = to; el.textContent = fmt(to); return; }
+      var from = shown, t0 = performance.now();
+      cancelAnimationFrame(raf);
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+        shown = from + (to - from) * e; el.textContent = fmt(shown);
+        if (k < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    function pick(p) {
+      pkg = p;
+      btns.forEach(function (x) { x.setAttribute('aria-checked', String(+x.dataset.p === p)); });
+      root.classList.toggle('on', p > 0);
+      render();
+    }
+    btns.forEach(function (x) { x.addEventListener('click', function () { pick(+x.dataset.p); }); });
+    bill.addEventListener('input', render);
+    bill.addEventListener('blur', function () { bill.value = Math.round(total()).toLocaleString('en-US'); });
+    render();
+    // First time it scrolls into view, show Package 2 so the bar visibly shrinks.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); if (pkg === 0) setTimeout(function () { pick(2); }, 500); }
+      }, { threshold: 0.5 });
+      io.observe(root);
+    }
   })();
 </script>

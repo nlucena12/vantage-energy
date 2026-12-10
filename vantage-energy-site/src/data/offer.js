@@ -13,7 +13,7 @@ export const packages = [
       'Tune-ups and repairs to units that waste energy',
     ],
     depth: 1,
-    eg: { cost: '$46k', saves: '$13.5k', payback: '3.4 yrs' },
+    profile: { cost: 'Lowest', savings: 'Good', payback: 'Fastest' },
   },
   {
     n: '2',
@@ -26,7 +26,7 @@ export const packages = [
       'Water heater and building controls upgrades',
     ],
     depth: 2,
-    eg: { cost: '$185k', saves: '$27k', payback: '6.9 yrs' },
+    profile: { cost: 'Moderate', savings: 'Better', payback: 'Medium' },
     featured: true,
   },
   {
@@ -40,7 +40,7 @@ export const packages = [
       'A phased plan you can budget for over several years',
     ],
     depth: 3,
-    eg: { cost: '$410k', saves: '$38k', payback: '10.8 yrs' },
+    profile: { cost: 'Highest', savings: 'Best', payback: 'Longest' },
   },
 ];
 
@@ -56,22 +56,22 @@ export const steps = [
   {
     title: 'Audit',
     text: 'We start with your utility bills, then walk the building and audit it the ASHRAE way: every light, unit, control and schedule.',
-    you: 'Send the address and give us access for a few hours.',
+    gets: 'Audit report',
   },
   {
     title: 'Design',
     text: 'We turn what we found into three savings packages, each with a fixed price, yearly savings, payback and the incentives that apply.',
-    you: 'Pick a package, or mix and match.',
+    gets: '3 priced packages',
   },
   {
     title: 'Install',
     text: 'Licensed, insured crews do the work, with permitted work overseen by our Supervisor of Record. We pull permits and schedule around your tenants.',
-    you: 'Nothing. You deal only with us.',
+    gets: 'Finished, permitted work',
   },
   {
     title: 'Verify',
     text: 'We compare your bills before and after, file rebate and city paperwork, and send you the results.',
-    you: 'Watch the bills come in lower.',
+    gets: 'Before-and-after savings report',
   },
 ];
 
@@ -119,4 +119,19 @@ export const services = [
       { name: 'Savings check after install', text: 'We compare your bills before and after and send you the results.' },
     ],
   },
+];
+
+/*
+  BILL BREAKDOWN (homepage "where your bill goes" tool)
+  Shares: U.S. EIA, 2018 Commercial Buildings Energy Consumption Survey, office buildings
+  (space heating 30%, ventilation 20%, lighting 12%, everything else 38%).
+  https://www.eia.gov/consumption/commercial/pba/office.php
+  Cuts per package are illustrative assumptions, in line with the case studies.
+  The dollar split follows energy share; real bills vary with your utility rates.
+*/
+export const endUses = [
+  { key: 'heat', name: 'Heating', share: 0.30, cut: [0, 0.10, 0.20, 0.45] },
+  { key: 'fans', name: 'Fans and fresh air', share: 0.20, cut: [0, 0.15, 0.40, 0.50] },
+  { key: 'light', name: 'Lighting', share: 0.12, cut: [0, 0.50, 0.55, 0.60] },
+  { key: 'other', name: 'Cooling, hot water and equipment', share: 0.38, cut: [0, 0.05, 0.15, 0.25] },
 ];

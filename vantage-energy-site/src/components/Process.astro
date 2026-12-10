@@ -3,11 +3,52 @@ import { steps } from '../data/offer.js';
 ---
 <ol class="process">
   {steps.map((s, i) => (
-    <li>
-      <span class="n">{i + 1}</span>
-      <h3 class="h3">{s.title}</h3>
-      <p>{s.text}</p>
-      <p class="who"><b>Your part:</b> {s.you}</p>
+    <li class="step">
+      <div class="step-art" aria-hidden="true">
+        {i === 0 && (
+          <svg viewBox="0 0 220 130">
+            <rect x="30" y="18" width="160" height="94" rx="3" class="ln" />
+            <path d="M30 60h70M100 18v94M140 60v52M100 60h90" class="ln dim" />
+            <rect x="34" y="22" width="152" height="0" class="sweep" />
+            <line x1="30" x2="190" y1="40" y2="40" class="scanline" />
+            <circle cx="62" cy="38" r="4" class="hot" /><circle cx="160" cy="88" r="4" class="hot" /><circle cx="122" cy="80" r="4" class="hot" />
+          </svg>
+        )}
+        {i === 1 && (
+          <svg viewBox="0 0 220 130">
+            <path d="M30 112h160" class="ln dim" />
+            <rect x="48" y="78" width="32" height="34" rx="3" class="ln" />
+            <rect x="94" y="54" width="32" height="58" rx="3" class="ln amber-ln" />
+            <rect x="140" y="28" width="32" height="84" rx="3" class="ln" />
+            <path d="M64 70l46-24 46-26" class="ln dim dash" />
+          </svg>
+        )}
+        {i === 2 && (
+          <svg viewBox="0 0 220 130">
+            <path d="M60 62l50-26 50 26-50 26z" class="ln" />
+            <path d="M60 62v30l50 26 50-26V62" class="ln" />
+            <path d="M110 88v30" class="ln dim" />
+            <ellipse cx="110" cy="62" rx="20" ry="10" class="ln amber-ln" />
+            <path d="M98 57l24 10M122 57l-24 10" class="ln amber-ln" />
+            <circle cx="170" cy="34" r="12" class="ok" /><path d="M164 34l4 4 8-8" class="tick" />
+          </svg>
+        )}
+        {i === 3 && (
+          <svg viewBox="0 0 220 130">
+            <defs><linearGradient id="drop" x1="0" x2="1"><stop offset="0" stop-color="#ffb627" /><stop offset="1" stop-color="#5fd4e8" /></linearGradient></defs>
+            <path d="M30 112h160M30 20v92" class="ln dim" />
+            <path d="M36 34l30 6 26 2 22 18 26 12 26 6 20 2" fill="none" stroke="url(#drop)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M36 34l30 6 26 2 22 18 26 12 26 6 20 2V112H36z" fill="url(#drop)" opacity=".12" />
+            <circle cx="186" cy="80" r="4.5" class="hot cool" />
+          </svg>
+        )}
+      </div>
+      <div class="step-body">
+        <span class="step-n">0{i + 1}</span>
+        <h3 class="h3">{s.title}</h3>
+        <p>{s.text}</p>
+        <p class="step-gets"><span>You get</span>{s.gets}</p>
+      </div>
     </li>
   ))}
 </ol>
