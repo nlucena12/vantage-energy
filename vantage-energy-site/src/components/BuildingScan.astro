@@ -1,0 +1,135 @@
+---
+/*
+  Hero visual: a line-drawn office building being "audited".
+  A scan plane rises through it. Windows and rooftop units start amber
+  (energy being wasted) and turn glacier blue (efficient) as the scan passes.
+  Facts in the callouts come from the case studies (see src/data/case-studies.js).
+*/
+const s = 25, c = 0.866, sn = 0.5, ox = 300, oy = 376;
+const W = 12, D = 7, G = 2.4, FH = 1.85, FLOORS = 6;
+const H = G + FLOORS * FH;
+const SCAN_START = 0.5, SCAN_DUR = 3.4;
+
+const P = (x, y, z) => [(x - y) * c * s + ox, (x + y) * sn * s - z * s + oy];
+const pts = (arr) => arr.map((p) => P(...p).map((n) => n.toFixed(1)).join(',')).join(' ');
+const at = (z) => (SCAN_START + SCAN_DUR * Math.min(1, z / H)).toFixed(2) + 's';
+
+const faceA = pts([[0, D, 0], [W, D, 0], [W, D, H], [0, D, H]]);
+const faceB = pts([[W, 0, 0], [W, D, 0], [W, D, H], [W, 0, H]]);
+const top = pts([[0, 0, H], [W, 0, H], [W, D, H], [0, D, H]]);
+const outline = pts([[0, D, 0], [W, D, 0], [W, 0, 0], [W, 0, H], [0, 0, H], [0, D, H]]);
+const corner = [P(W, D, 0), P(W, D, H)];
+const topEdges = [[P(0, D, H), P(W, D, H)], [P(W, D, H), P(W, 0, H)]];
+
+// Floor lines
+const floorZ = [G, ...Array.from({ length: FLOORS - 1 }, (_, i) => G + (i + 1) * FH)];
+const rules = floorZ.flatMap((z) => [
+  [P(0, D, z), P(W, D, z)],
+  [P(W, D, z), P(W, 0, z)],
+]);
+
+// Windows
+const wins = [];
+// Ground floor storefronts
+[0.6, 4.4, 8.2].forEach((x) => wins.push({ p: pts([[x, D, 0.3], [x + 3.2, D, 0.3], [x + 3.2, D, 1.95], [x, D, 1.95]]), d: at(1), b: false }));
+[0.5, 3.8].forEach((y) => wins.push({ p: pts([[W, y, 0.3], [W, y + 2.7, 0.3], [W, y + 2.7, 1.95], [W, y, 1.95]]), d: at(1), b: true }));
+// Upper floors
+for (let f = 0; f < FLOORS; f++) {
+  const z0 = G + f * FH, z1 = z0 + 0.45, z2 = z0 + FH - 0.38, d = at(z0 + FH / 2);
+  for (let i = 0; i < 8; i++) {
+    const x = 0.25 + i * 1.5;
+    wins.push({ p: pts([[x, D, z1], [x + 1, D, z1], [x + 1, D, z2], [x, D, z2]]), d, b: false });
+  }
+  for (let i = 0; i < 4; i++) {
+    const y = 0.3 + i * 1.75;
+    wins.push({ p: pts([[W, y, z1], [W, y + 1.15, z1], [W, y + 1.15, z2], [W, y, z2]]), d, b: true });
+  }
+}
+
+// Rooftop units
+const box = (x, y, w, d, h) => ({
+  t: pts([[x, y, H + h], [x + w, y, H + h], [x + w, y + d, H + h], [x, y + d, H + h]]),
+  a: pts([[x, y + d, H], [x + w, y + d, H], [x + w, y + d, H + h], [x, y + d, H + h]]),
+  b: pts([[x + w, y, H], [x + w, y + d, H], [x + w, y + d, H + h], [x + w, y, H + h]]),
+});
+const rtus = [box(1.5, 1.4, 2.2, 1.5, 0.9), box(5.2, 2.6, 2.2, 1.5, 0.9), box(8.6, 1.2, 2.2, 1.5, 0.9)];
+const rtuDelay = at(H);
+
+// Scan plane: the footprint, slid upward with CSS
+const plane = pts([[0, 0, 0], [W, 0, 0], [W, D, 0], [0, D, 0]]);
+const rise = (-H * s).toFixed(1) + 'px';
+
+// Callout anchors (building points) and where each leader meets its box
+const aRoof = P(9.7, 1.95, H + 0.9), aLight = P(3, D, G + 3.5 * FH), aWhole = P(W, 4, G + 0.6 * FH);
+const leads = [
+  { from: aRoof, to: [525, 66], d: at(H) },
+  { from: aLight, to: [175, 250], d: at(G + 3.5 * FH) },
+  { from: aWhole, to: [525, 430], d: at(G + FH) },
+];
+const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from[0] + (l.to[0] - l.from[0]) * 0.55).toFixed(1)},${l.to[1]} L${l.to[0]},${l.to[1]}`;
+---
+<figure class="scan" aria-label="Illustration of an office building being scanned for wasted energy. Windows and rooftop units change from amber, meaning wasted energy, to blue, meaning upgraded.">
+  <svg viewBox="0 0 700 640" aria-hidden="true">
+    <defs>
+      <radialGradient id="amberGlow" cx="50%" cy="55%" r="50%">
+        <stop offset="0" stop-color="#ffb627" stop-opacity=".28" />
+        <stop offset="1" stop-color="#ffb627" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#5fd4e8" stop-opacity=".22" />
+        <stop offset="1" stop-color="#5fd4e8" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse cx="370" cy="605" rx="300" ry="60" fill="url(#floorGlow)" />
+    <ellipse class="halo" cx="355" cy="340" rx="280" ry="300" fill="url(#amberGlow)" />
+
+    <polygon class="face-a" points={faceA} />
+    <polygon class="face-b" points={faceB} />
+    <polygon class="face-t" points={top} />
+    {rules.map(([a, b]) => <line class="rule" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}
+    {wins.map((w) => <polygon class:list={['w', w.b && 'b']} points={w.p} style={`--d:${w.d}`} />)}
+
+    {rtus.map((r) => (
+      <g>
+        <polygon class="rtu s" points={r.a} style={`--d:${rtuDelay}`} />
+        <polygon class="rtu s" points={r.b} style={`--d:${rtuDelay}`} />
+        <polygon class="rtu" points={r.t} style={`--d:${rtuDelay}`} />
+        <polygon class="edge" points={r.t} />
+      </g>
+    ))}
+
+    <polygon class="edge" points={outline} />
+    <line class="edge" x1={corner[0][0]} y1={corner[0][1]} x2={corner[1][0]} y2={corner[1][1]} />
+    {topEdges.map(([a, b]) => <line class="edge" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />)}
+
+    <g class="plane" style={`--rise:${rise}`}><polygon points={plane} /></g>
+
+    {leads.map((l) => (
+      <g>
+        <path class="lead" d={path(l)} style={`--d:${l.d}`} />
+        <circle class="dot" cx={l.from[0]} cy={l.from[1]} r="3.5" style={`--d:${l.d}`} />
+      </g>
+    ))}
+  </svg>
+
+  <div class="callout" style={`left:75%;top:2%;width:25%;--d:${leads[0].d}`}>
+    <span class="fig">57%</span>
+    <strong>Rooftop units</strong>
+    Average cut in electricity after adding smart controls, in a national-lab field test.
+  </div>
+  <div class="callout" style={`left:0;top:32%;width:25%;--d:${leads[1].d}`}>
+    <span class="fig">59%</span>
+    <strong>Lighting</strong>
+    Less lighting energy after LED fixtures and sensors in a Denver office building.
+  </div>
+  <div class="callout" style={`left:75%;top:60%;width:25%;--d:${leads[2].d}`}>
+    <span class="fig">Up to 30%</span>
+    <strong>Whole building</strong>
+    Share of a commercial building’s energy that is often wasted.
+  </div>
+</figure>
+<ul class="scan-facts">
+  <li><b>57%</b> average cut in rooftop-unit electricity with smart controls</li>
+  <li><b>59%</b> less lighting energy after LED and sensors</li>
+  <li><b>Up to 30%</b> of a building’s energy is often wasted</li>
+</ul>

@@ -2,45 +2,39 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Ph from '../components/Ph.astro';
-import SectionHead from '../components/SectionHead.astro';
 import BookSection from '../components/BookSection.astro';
 ---
-<Base title="About" description="Vantage Energy lowers utility bills in office and retail buildings: we audit, plan and install energy upgrades under one contract, with licensed, insured crews.">
-  <section class="page-hero">
-    <div class="wrap">
-      <div class="hero-top mono"><span>About Vantage</span><span>Office and retail, nationwide</span></div>
-      <div class="hero-grid">
-        <div>
-          <h1 class="display h1" style="max-width: 12ch">We take the whole job off your plate.</h1>
-          <p class="lede">Most buildings pay for more energy than they need. Most owners don’t have the time to find the fixes, hire the trades and chase the rebates. That’s the job we do.</p>
-        </div>
-        <div class="frame lift"><Photo name="about" ratio="4 / 5" sizes="(min-width: 980px) 40vw, 100vw" eager /></div>
+<Base title="About" description="Vantage Energy lowers utility bills in office and retail buildings. We audit, plan and install energy upgrades under one contract, with licensed, insured crews.">
+  <section class="page-hero dark">
+    <div class="grid-bg"></div>
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <h1 class="display h1" style="max-width: 13ch">We take the whole job off your plate.</h1>
+        <p class="lede">Most buildings pay for more energy than they need. Most owners don’t have time to find the fixes, hire the trades and chase the rebates. That is the job we do.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section band">
-    <div class="wrap">
-      <SectionHead label="What we believe" title="Measure first. Spend only where it pays. Prove it after." />
-      <div class="caps" data-reveal>
-        <div class="cap"><span class="mono">01</span><p class="h4">No guessing</p><p>Every recommendation comes out of an audit, with a price, a savings estimate and a payback.</p></div>
-        <div class="cap"><span class="mono">02</span><p class="h4">Straight answers</p><p>If an upgrade won’t pay off for your building, we’ll tell you, even if it means no job for us.</p></div>
-        <div class="cap"><span class="mono">03</span><p class="h4">Proper work only</p><p>New LED fixtures or proper retrofit kits, right-sized equipment, permits pulled. No shortcuts that fail in two years.</p></div>
-        <div class="cap"><span class="mono">04</span><p class="h4">One contract</p><p>You sign with Vantage. We manage the licensed, insured crews and our Supervisor of Record oversees permitted work.</p></div>
-        <div class="cap"><span class="mono">05</span><p class="h4">One point of contact</p><p>You talk to us. We talk to the trades, the utility, the inspectors and your city.</p></div>
-        <div class="cap"><span class="mono">06</span><p class="h4">Results on paper</p><p>After the install, we compare your bills before and after and send you the numbers.</p></div>
-      </div>
+      <div style="border-radius:14px;overflow:hidden"><Photo name="about" sizes="(min-width: 960px) 55vw, 100vw" eager class="fill" /></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap grid12">
-      <div style="grid-column: 1 / -1" data-reveal>
-        <div class="sec-label mono"><span>Who we are</span></div>
+    <div class="wrap">
+      <div class="head"><h2 class="display h2">How we work.</h2></div>
+      <div class="caps">
+        <div class="cap"><p class="h4">No guessing</p><p>Every recommendation comes out of an audit, with a price, a savings estimate and a payback.</p></div>
+        <div class="cap"><p class="h4">Straight answers</p><p>If an upgrade won’t pay off for your building, we’ll tell you, even if it means no job for us.</p></div>
+        <div class="cap"><p class="h4">Proper work only</p><p>New LED fixtures or proper retrofit kits, right-sized equipment, permits pulled. No shortcuts that fail in two years.</p></div>
+        <div class="cap"><p class="h4">One contract</p><p>You sign with Vantage. We manage licensed, insured crews, and our Supervisor of Record oversees permitted work.</p></div>
+        <div class="cap"><p class="h4">One point of contact</p><p>You talk to us. We talk to the trades, the utility, the inspectors and your city.</p></div>
+        <div class="cap"><p class="h4">Results on paper</p><p>After the install, we compare your bills before and after and send you the numbers.</p></div>
       </div>
-      <div style="grid-column: span 12; max-width: 62ch" data-reveal>
-        <h2 class="display h2" style="max-width: 14ch">The team</h2>
-        <p class="lede mt-3"><Ph text="founder names, roles, short bios and a photo of each" /></p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display h2">The team.</h2>
+        <p class="lede"><Ph text="founder names, roles, short bios and a photo of each" /></p>
       </div>
     </div>
   </section>

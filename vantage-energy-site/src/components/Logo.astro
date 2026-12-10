@@ -1,8 +1,7 @@
 ---
-// The Vantage mark: a V that reads as a falling meter needle.
-const { size = 30 } = Astro.props;
+// The Vantage mark: a V drawn as a load line dropping to a lower level.
 ---
-<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-  <rect x="1" y="1" width="30" height="30" rx="5" fill="#c8ef4f" stroke="#121612" stroke-width="2" />
-  <path d="M7.5 9h5l3.5 10.2L19.5 9h5L18.4 24h-4.8z" fill="#121612" />
+<svg viewBox="0 0 32 32" aria-hidden="true">
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7" fill="none" stroke="#5fd4e8" stroke-opacity=".5" stroke-width="1.5" />
+  <path d="M7 9.5 L16 23 L25 9.5" fill="none" stroke="#ffb627" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

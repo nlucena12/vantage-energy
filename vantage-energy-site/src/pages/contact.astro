@@ -5,27 +5,24 @@ import Ph from '../components/Ph.astro';
 import { site } from '../data/site.js';
 ---
 <Base title="Book a free savings check" description="Book a free savings check for your office or retail building. We review your bills and building and tell you where the savings are." dock={false}>
-  <section class="page-hero">
+  <section class="page-hero dark book" style="min-height: calc(100vh - 72px)">
+    <div class="grid-bg"></div>
     <div class="wrap book-grid">
       <div>
-        <div class="hero-top mono"><span>Contact</span><span>Free savings check</span></div>
-        <h1 class="display h1" style="max-width: 11ch">Let’s look at your building.</h1>
+        <h1 class="display h1" style="max-width: 12ch">Let’s look at your building.</h1>
         <p class="lede">Send us the address. We read your bills, look up any energy rules that apply, and tell you where the savings are, or tell you if there aren’t any worth chasing.</p>
-        <ul class="checks mt-4">
+        <ul class="book-list">
           <li>Free, no obligation</li>
           <li>Office, retail and mixed-use buildings</li>
           <li>Have 12 months of utility bills handy? Even better.</li>
         </ul>
-        <div class="card mt-4" style="padding: 18px 20px; display: grid; gap: 6px">
-          <span class="mono soft">Prefer to talk?</span>
-          <p><Ph text={site.phone} /></p>
-          <p><Ph text={site.email} /></p>
+        <div class="mt-5 soft small" style="display:grid;gap:6px">
+          <span>Prefer to talk?</span>
+          <span><Ph text={site.phone} /></span>
+          <span><Ph text={site.email} /></span>
         </div>
       </div>
-      <div class="ticket workorder lift">
-        <div class="workorder-head mono"><span>Work order</span><span>Takes about a minute</span></div>
-        <BookingForm id="contact" source="contact" />
-      </div>
+      <div class="panel"><BookingForm id="contact" source="contact" /></div>
     </div>
   </section>
 </Base>

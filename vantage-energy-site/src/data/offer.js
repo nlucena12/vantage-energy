@@ -12,9 +12,8 @@ export const packages = [
       'Heating and cooling schedules set to when people are actually there',
       'Tune-ups and repairs to units that waste energy',
     ],
-    cost: 1,
-    payback: 1,
-    savings: 1,
+    depth: 1,
+    eg: { cost: '$46k', saves: '$13.5k', payback: '3.4 yrs' },
   },
   {
     n: '2',
@@ -26,9 +25,8 @@ export const packages = [
       'Smart controls added to units that still have life left',
       'Water heater and building controls upgrades',
     ],
-    cost: 2,
-    payback: 2,
-    savings: 2,
+    depth: 2,
+    eg: { cost: '$185k', saves: '$27k', payback: '6.9 yrs' },
     featured: true,
   },
   {
@@ -41,9 +39,8 @@ export const packages = [
       'Insulation, air sealing and window fixes where they pay',
       'A phased plan you can budget for over several years',
     ],
-    cost: 3,
-    payback: 3,
-    savings: 3,
+    depth: 3,
+    eg: { cost: '$410k', saves: '$38k', payback: '10.8 yrs' },
   },
 ];
 
@@ -57,29 +54,24 @@ export const alwaysIncluded = [
 
 export const steps = [
   {
-    title: 'Free savings check',
-    you: 'Send us the building address and, if you have them, the last 12 months of utility bills.',
-    we: 'Read your bills, look up your building and local energy rules, and tell you if an audit is worth doing. Free, no obligation.',
+    title: 'Audit',
+    text: 'We start with your utility bills, then walk the building and audit it the ASHRAE way: every light, unit, control and schedule.',
+    you: 'Send the address and give us access for a few hours.',
   },
   {
-    title: 'Energy audit',
-    you: 'Give us access for a walk-through. Most buildings take a few hours.',
-    we: 'Audit the building using ASHRAE’s method, the standard engineers use: every light, unit, control and schedule. Then we work out what each fix would cost and save.',
+    title: 'Design',
+    text: 'We turn what we found into three savings packages, each with a fixed price, yearly savings, payback and the incentives that apply.',
+    you: 'Pick a package, or mix and match.',
   },
   {
-    title: 'Pick a package',
-    you: 'Choose one of three savings packages, or tell us to mix and match.',
-    we: 'Give you a fixed price, yearly savings and payback for each package, plus the rebates and incentives that apply.',
+    title: 'Install',
+    text: 'Licensed, insured crews do the work, with permitted work overseen by our Supervisor of Record. We pull permits and schedule around your tenants.',
+    you: 'Nothing. You deal only with us.',
   },
   {
-    title: 'We install',
-    you: 'Keep running your building. We schedule around your tenants and hours.',
-    we: 'Pull permits and do the work with licensed, insured crews, overseen by our Supervisor of Record. You deal only with us.',
-  },
-  {
-    title: 'Check the savings',
+    title: 'Verify',
+    text: 'We compare your bills before and after, file rebate and city paperwork, and send you the results.',
     you: 'Watch the bills come in lower.',
-    we: 'Compare your bills before and after, file rebate and city paperwork, and send you a short report.',
   },
 ];
 

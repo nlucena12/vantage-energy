@@ -1,0 +1,13 @@
+---
+import { steps } from '../data/offer.js';
+---
+<ol class="process">
+  {steps.map((s, i) => (
+    <li>
+      <span class="n">{i + 1}</span>
+      <h3 class="h3">{s.title}</h3>
+      <p>{s.text}</p>
+      <p class="who"><b>Your part:</b> {s.you}</p>
+    </li>
+  ))}
+</ol>

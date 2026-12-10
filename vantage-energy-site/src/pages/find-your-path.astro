@@ -6,84 +6,87 @@ const { questions } = data;
 const total = questions.length;
 ---
 <Base title="1-minute savings check" description="Answer six quick questions about your office or retail building and see where it’s likely losing money on energy, and which savings package fits." dock={false}>
-  <section class="page-hero" style="padding-bottom: 32px">
-    <div class="wrap">
-      <div class="hero-top mono"><span>Savings check</span><span>{total} questions · about a minute</span></div>
-      <h1 class="display h1" style="max-width: 14ch">Where is your building losing money?</h1>
-      <p class="lede">Answer {total} quick questions. You’ll see where we’d look first and which package usually fits. No email needed to see your result.</p>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top: 16px">
+  <section class="page-hero dark quiz-hero">
+    <div class="grid-bg"></div>
     <div class="wrap quiz-grid">
-      <div class="ticket quiz lift" data-quiz>
+      <div>
+        <h1 class="display h1" style="max-width: 13ch">Where is your building losing money?</h1>
+        <p class="lede">Answer {total} quick questions. You’ll see where we’d look first and which package usually fits. No email needed to see your result.</p>
+      </div>
+
+      <div class="quiz" data-quiz>
         <noscript><p>This check needs JavaScript. You can still <a class="link" href="/contact/">book a free savings check</a> and we’ll do it for you.</p></noscript>
 
         {questions.map((q, i) => (
           <div class="q" role="group" aria-labelledby={`q-${q.id}`} data-q={q.id} hidden={i !== 0}>
-            <div class="q-top mono">
+            <div class="q-top">
               <span>Question {i + 1} of {total}</span>
-              {i > 0 && <button type="button" class="q-back" data-back>← Back</button>}
+              {i > 0 && <button type="button" class="q-back" data-back>Back</button>}
             </div>
-            <div class="q-bar" aria-hidden="true"><i style={`width:${(i / total) * 100}%`}></i></div>
-            <h2 class="display q-title" id={`q-${q.id}`} tabindex="-1">{q.text}</h2>
-            {q.hint && <p class="soft mt-1">{q.hint}</p>}
+            <div class="q-bar" aria-hidden="true"><i style={`width:${((i + 1) / total) * 100}%`}></i></div>
+            <h2 class="q-title" id={`q-${q.id}`} tabindex="-1">{q.text}</h2>
+            {q.hint && <p class="q-hint">{q.hint}</p>}
             <div class="q-answers">
-              {q.answers.map((a, k) => (
-                <button type="button" class="q-ans" data-key={a.key} data-label={a.label}>
-                  <span class="mono">{String.fromCharCode(65 + k)}</span>{a.label}
-                </button>
+              {q.answers.map((a) => (
+                <button type="button" class="q-ans" data-key={a.key} data-label={a.label}>{a.label}</button>
               ))}
             </div>
           </div>
         ))}
 
         <div class="q-result" data-result hidden>
-          <div class="q-top mono"><span>Your result</span><button type="button" class="q-back" data-restart>Start over</button></div>
+          <div class="q-top"><span>Your result</span><button type="button" class="q-back" data-restart>Start over</button></div>
           <div class="q-bar" aria-hidden="true"><i style="width:100%"></i></div>
-          <p class="mono soft mt-3">Your likely starting point</p>
-          <h2 class="display q-title" tabindex="-1" data-r-pkg></h2>
-          <p class="lede mt-2" data-r-why></p>
-          <span class="mono label">Where we’d look first</span>
-          <ul class="checks" data-r-look></ul>
-          <div class="cs-mean mt-3"><span class="mono">Who keeps the savings</span><p data-r-bills></p></div>
-          <p class="mt-3" data-r-rules></p>
-          <p class="mt-1 soft" data-r-size></p>
-          <div class="btn-row mt-4">
-            <a href="#book" class="btn">Get my free savings check <span class="arr">→</span></a>
-            <a href="/case-studies/" class="btn ghost">See similar buildings</a>
+          <p class="q-hint">Your likely starting point</p>
+          <h2 class="q-title" tabindex="-1" data-r-pkg></h2>
+          <p class="q-why" data-r-why></p>
+          <h3 class="q-label">Where we’d look first</h3>
+          <ul class="q-look" data-r-look></ul>
+          <div class="q-bills"><h3 class="q-label" style="margin-top:0">Who keeps the savings</h3><p data-r-bills></p></div>
+          <p class="q-hint" data-r-rules></p>
+          <p class="q-hint" data-r-size></p>
+          <div class="btn-row mt-3">
+            <a href="#book" class="btn">Get my free savings check</a>
+            <a href="/case-studies/" class="btn line">See similar buildings</a>
           </div>
-          <p class="small soft mt-2">General guidance only. Your audit decides the real plan.</p>
+          <p class="tiny mt-2" style="color: var(--steel)">General guidance only. Your audit sets the real plan.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <aside class="card workorder" id="book" data-dock-hide>
-        <div class="workorder-head mono"><span>Work order</span><span>Free savings check</span></div>
-        <p class="h4" style="margin-bottom: 14px">Want real numbers for your building?</p>
-        <BookingForm id="quiz" source="savings-check" />
-      </aside>
+  <section class="section" id="book" data-dock-hide>
+    <div class="wrap split">
+      <div>
+        <h2 class="display h2">Want real numbers for your building?</h2>
+        <p class="lede mt-3">Send the address. Your answers come with it, so we start where you left off.</p>
+      </div>
+      <div class="panel"><BookingForm id="quiz" source="savings-check" /></div>
     </div>
   </section>
 </Base>
 
 <style is:global>
-  .quiz-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .quiz-hero { min-height: calc(100vh - 72px); display: grid; align-items: center; }
+  .quiz-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   @media (max-width: 960px) { .quiz-grid { grid-template-columns: minmax(0, 1fr); } }
-  .quiz { padding: clamp(22px, 3.4vw, 40px); min-height: 420px; }
-  .q { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--ink-2); min-height: 36px; }
-  .q-back { background: none; border: 0; padding: 6px 0; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .q-bar { height: 8px; margin: 10px 0 26px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--paper); }
-  .q-bar i { display: block; height: 100%; background: var(--accent); transition: width .3s var(--ease); }
-  .q-title { font-size: clamp(32px, 3.8vw, 52px); padding: 0; float: none; width: 100%; }
+  .quiz { padding: clamp(22px, 3vw, 36px); min-height: 440px; border-radius: 16px; border: 1px solid var(--line-d); background: linear-gradient(180deg, var(--slate), var(--midnight-2)); box-shadow: 0 40px 80px rgba(0, 0, 0, .35); }
+  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 32px; color: var(--steel); font-size: 14.5px; }
+  .q-back { background: none; border: 0; padding: 6px 0; font: 600 14.5px var(--font); color: var(--frost); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .q-bar { height: 4px; margin: 10px 0 26px; border-radius: 99px; overflow: hidden; background: rgba(143, 163, 185, .2); }
+  .q-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--glacier)); transition: width .3s var(--ease); }
+  .q-title { font-stretch: 115%; font-weight: 720; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em; color: var(--frost); }
   .q-title:focus { outline: none; }
-  .q-answers { display: grid; gap: 10px; margin-top: 26px; }
-  .q-ans { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; text-align: left; background: #fffdf8; border: 2px solid var(--ink); border-radius: 6px; font: 600 18px/1.25 var(--font-sans); color: var(--ink); cursor: pointer; transition: transform .12s var(--ease), box-shadow .12s var(--ease), background .12s; }
-  .q-ans .mono { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--card); }
-  .q-ans:hover, .q-ans:focus-visible { background: var(--accent); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-  .q-result .label { display: block; margin: 26px 0 12px; color: var(--ink-2); }
-  .q-result .cs-mean { padding: 16px 18px; background: var(--accent); border: 2px solid var(--ink); border-radius: 4px; }
-  .q-result .cs-mean p { margin-top: 6px; }
+  .q-hint { margin-top: 10px; color: var(--steel); font-size: 15.5px; }
+  .q-answers { display: grid; gap: 10px; margin-top: 24px; }
+  .q-ans { width: 100%; padding: 16px 18px; text-align: left; background: rgba(10, 22, 34, .55); border: 1px solid rgba(143, 178, 212, .3); border-radius: 10px; font: 600 17px/1.25 var(--font); color: var(--frost); cursor: pointer; transition: border-color .15s, background .15s; }
+  .q-ans:hover, .q-ans:focus-visible { border-color: var(--glacier); background: rgba(95, 212, 232, .1); }
+  .q-why { margin-top: 12px; color: var(--frost); font-size: 17.5px; }
+  .q-label { margin: 24px 0 10px; font-size: 14px; font-weight: 700; color: var(--glacier); }
+  .q-look { list-style: none; display: grid; gap: 8px; color: var(--frost); }
+  .q-look li { position: relative; padding-left: 22px; }
+  .q-look li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 11px; height: 5px; border-left: 2px solid var(--glacier); border-bottom: 2px solid var(--glacier); transform: rotate(-45deg); }
+  .q-bills { margin-top: 22px; padding: 16px 18px; border-radius: 10px; background: rgba(255, 182, 39, .08); border-left: 3px solid var(--amber); color: var(--frost); }
 </style>
 
 <script type="application/json" id="quiz-data" set:html={JSON.stringify({ results: data.results })} />

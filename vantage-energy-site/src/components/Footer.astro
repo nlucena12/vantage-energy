@@ -5,17 +5,13 @@ import { site, nav } from '../data/site.js';
 ---
 <footer class="foot">
   <div class="wrap">
-    <div class="big">
-      <p class="display">Lower bills start with <span class="hl"><i></i><span>one walk-through.</span></span></p>
-      <a href="/contact/" class="btn">{site.cta} <span class="arr">→</span></a>
-    </div>
     <div class="cols">
       <div>
-        <p class="brand" style="color: var(--paper)"><Logo /> Vantage <small style="color: rgba(235,232,223,.6)">Energy</small></p>
-        <p class="mt-2">We audit office and retail buildings, design savings packages, and install them with licensed, insured crews under one contract.</p>
+        <p class="brand"><Logo />VANTAGE</p>
+        <p class="mt-3">Energy audits, upgrades and installs for office and retail buildings. One contract, licensed and insured crews, results you can see on the bill.</p>
       </div>
       <div>
-        <p class="mono">Site</p>
+        <h2>Company</h2>
         <ul>
           {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           <li><a href="/find-your-path/">Savings check</a></li>
@@ -23,17 +19,17 @@ import { site, nav } from '../data/site.js';
         </ul>
       </div>
       <div>
-        <p class="mono">Talk to us</p>
+        <h2>Talk to us</h2>
         <ul>
           <li><Ph text={site.phone} /></li>
           <li><Ph text={site.email} /></li>
-          <li>Office and retail buildings, nationwide</li>
+          <li>Serving office and retail buildings nationwide</li>
         </ul>
       </div>
     </div>
-    <div class="base mono">
+    <div class="base">
       <span>&copy; {new Date().getFullYear()} <Ph text={site.legalName} /></span>
-      <span>Work performed by licensed, insured contractors. Vantage Energy is not affiliated with any government program.</span>
+      <span>Work performed by licensed, insured contractors. Not affiliated with any government program.</span>
     </div>
   </div>
 </footer>

@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Request received" description="We received your request for a free savings check." dock={false}>
-  <section class="page-hero section">
+  <section class="page-hero dark" style="min-height: 70vh">
+    <div class="grid-bg"></div>
     <div class="wrap">
-      <div class="hero-top mono"><span>Request received</span><span>✓</span></div>
-      <h1 class="display h1" style="max-width: 12ch">Got it. <span class="hl"><i></i><span>We’re on it.</span></span></h1>
+      <h1 class="display h1" style="max-width: 14ch">Got it. We’re on it.</h1>
       <p class="lede">We’ll look up your building, read through what you sent, and get back to you with what we find.</p>
-      <div class="btn-row mt-4">
-        <a href="/case-studies/" class="btn">Read the case studies <span class="arr">→</span></a>
-        <a href="/" class="btn ghost">Back to the homepage</a>
+      <div class="btn-row">
+        <a href="/case-studies/" class="btn">Read the case studies</a>
+        <a href="/" class="btn line">Back to the homepage</a>
       </div>
     </div>
   </section>

@@ -1,95 +1,96 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Steps from '../components/Steps.astro';
+import Process from '../components/Process.astro';
 import Packages from '../components/Packages.astro';
 import BookSection from '../components/BookSection.astro';
 import { site } from '../data/site.js';
 ---
-<Base title="How it works" description="How Vantage Energy works: a free savings check, an ASHRAE energy audit, three savings packages to choose from, installation by licensed crews, and a check that the savings showed up.">
-  <section class="page-hero">
+<Base title="How it works" description="How Vantage Energy works: an ASHRAE energy audit, three priced savings packages, installation by licensed and insured crews, and a before-and-after check of your bills.">
+  <section class="page-hero dark">
+    <div class="grid-bg"></div>
     <div class="wrap">
-      <div class="hero-top mono"><span>How it works</span><span>5 steps · 2 decisions</span></div>
-      <h1 class="display h1" style="max-width: 14ch">Audit first. Then spend only where it pays.</h1>
-      <p class="lede">Guessing is how upgrades go wrong. We measure first, price every fix, and let you choose. Here’s every step, and who does what.</p>
-      <div class="btn-row mt-4">
-        <a href="/contact/" class="btn">{site.cta} <span class="arr">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band">
-    <div class="wrap">
-      <SectionHead label="The process" right="Start to finish" title="Who does what." />
-      <Steps />
+      <h1 class="display h1" style="max-width: 15ch">Measure first. Spend only where it pays.</h1>
+      <p class="lede">We audit the building, price every fix, let you choose, then install and prove the savings. Here is each step and what it asks of you.</p>
+      <div class="btn-row"><a href="/contact/" class="btn">{site.cta}</a></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <SectionHead label="The audit" right="Step 02" title="An energy audit, explained in plain English." lede="We follow ASHRAE’s audit standard, the method engineers use across the industry. It comes in levels. We pick the one your building needs, not the most expensive one." />
-      <div class="packages">
-        <article class="ticket pkg" data-reveal>
-          <div class="pkg-top"><span class="mono">ASHRAE Level 1</span><span class="tag mono">Walk-through</span></div>
-          <h3 class="h3">Find the easy money.</h3>
-          <p class="for">A bill review and a walk through the building to spot the low-cost fixes.</p>
-          <span class="mono label">Good for</span>
-          <ul class="checks"><li>Smaller buildings</li><li>Lighting and schedule fixes</li><li>Deciding if a deeper audit is worth it</li></ul>
-        </article>
-        <article class="ticket pkg featured" data-reveal>
-          <div class="pkg-top"><span class="mono">ASHRAE Level 2</span><span class="tag lime mono">Most common</span></div>
-          <h3 class="h3">Price every upgrade.</h3>
-          <p class="for">We measure equipment and usage, then work out the cost, savings and payback of each fix. This is what builds your three packages.</p>
-          <span class="mono label">Good for</span>
-          <ul class="checks"><li>Office and retail buildings with aging equipment</li><li>Owners comparing real options</li><li>Most city energy rules and incentive programs</li></ul>
-        </article>
-        <article class="ticket pkg" data-reveal>
-          <div class="pkg-top"><span class="mono">ASHRAE Level 3</span><span class="tag mono">Engineering study</span></div>
-          <h3 class="h3">Plan a major project.</h3>
-          <p class="for">A detailed engineering study for big, expensive changes, like replacing a central plant.</p>
-          <span class="mono label">Good for</span>
-          <ul class="checks"><li>Large buildings</li><li>Projects that need lender-grade numbers</li><li>Major system replacements</li></ul>
-        </article>
-      </div>
+      <div class="head"><h2 class="display h2">Four steps, start to finish.</h2></div>
+      <Process />
+    </div>
+  </section>
 
-      <div class="grid12 mt-6" style="align-items:center">
-        <div class="frame lift" style="grid-column: span 12; max-width: 100%;" data-reveal>
-          <Photo name="lighting" ratio="21 / 9" sizes="100vw" />
-        </div>
-        <div style="grid-column: 1 / -1" data-reveal>
-          <div class="sec-label mono mt-4"><span>What we look at</span></div>
-          <div class="caps mt-2" style="border-top:0">
-            <div class="cap"><span class="mono">01</span><p class="h4">Your bills</p><p>12 to 24 months of electric and gas, to see when and how the building uses energy.</p></div>
-            <div class="cap"><span class="mono">02</span><p class="h4">Every light</p><p>Fixture types, wattage, hours on, and where sensors would pay.</p></div>
-            <div class="cap"><span class="mono">03</span><p class="h4">Heating and cooling</p><p>Age, size, condition and settings of every unit on the roof and in the building.</p></div>
-            <div class="cap"><span class="mono">04</span><p class="h4">Controls and schedules</p><p>What runs at night, on weekends and over empty space.</p></div>
-            <div class="cap"><span class="mono">05</span><p class="h4">Hot water and plug loads</p><p>Water heaters, kitchens, signs and equipment that never turn off.</p></div>
-            <div class="cap"><span class="mono">06</span><p class="h4">The shell</p><p>Windows, doors, roof and insulation, where fixing them pays.</p></div>
-          </div>
-        </div>
+  <section class="section tint">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display h2">The energy audit, in plain English.</h2>
+        <p class="lede">We follow ASHRAE’s audit standard, the method engineers use across the industry. It comes in levels, and we recommend the one your building needs, not the most expensive one.</p>
+      </div>
+      <div class="levels">
+        <article class="level">
+          <p class="lv">Level 1</p>
+          <h3 class="h3">Walk-through</h3>
+          <p>A bill review and a walk through the building to find the low-cost fixes.</p>
+          <p class="fit"><b>Good for:</b> smaller buildings, lighting and schedule fixes, and deciding whether to go deeper.</p>
+        </article>
+        <article class="level featured">
+          <p class="lv">Level 2</p>
+          <h3 class="h3">Detailed audit</h3>
+          <p>We measure equipment and usage, then price the cost, savings and payback of each fix. This is what builds your three packages.</p>
+          <p class="fit"><b>Good for:</b> most office and retail buildings, owners comparing real options, and most incentive programs.</p>
+        </article>
+        <article class="level">
+          <p class="lv">Level 3</p>
+          <h3 class="h3">Engineering study</h3>
+          <p>A detailed study for big capital projects, like replacing a central heating or cooling plant.</p>
+          <p class="fit"><b>Good for:</b> large buildings and projects that need lender-grade numbers.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 class="display h2">What we look at.</h2>
+        <p class="lede mt-3">Everything that uses energy, and everything that tells it when to run.</p>
+        <div class="mt-4" style="border-radius: 14px; overflow: hidden"><Photo name="lighting" ratio="16 / 10" sizes="(min-width: 960px) 40vw, 100vw" /></div>
+      </div>
+      <div class="caps" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+        <div class="cap"><p class="h4">Your bills</p><p>12 to 24 months of electric and gas, to see when and how the building uses energy.</p></div>
+        <div class="cap"><p class="h4">Every light</p><p>Fixture types, wattage, hours on, and where sensors would pay.</p></div>
+        <div class="cap"><p class="h4">Heating and cooling</p><p>Age, size, condition and settings of every unit on the roof and inside.</p></div>
+        <div class="cap"><p class="h4">Controls and schedules</p><p>What runs at night, on weekends and over empty space.</p></div>
+        <div class="cap"><p class="h4">Hot water and plug loads</p><p>Water heaters, kitchens, signs and equipment that never turn off.</p></div>
+        <div class="cap"><p class="h4">The building shell</p><p>Windows, doors, roof and insulation, where fixing them pays.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
     <div class="wrap">
-      <SectionHead label="After the audit" right="Step 03" title="Your three packages." lede="Everything the audit finds goes into one of three packages. You see the price, yearly savings and payback of each, side by side, before you commit." />
+      <div class="head">
+        <h2 class="display h2">Then you choose a package.</h2>
+        <p class="lede">Everything the audit finds goes into one of three packages, priced side by side.</p>
+      </div>
       <Packages />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <SectionHead label="After the install" right="Step 05" title="We check that the savings showed up." lede="Once the work is done, we compare your bills before and after, adjusting for weather, and send you a short report. If something isn’t performing, we find out why." />
-      <ul class="checks" style="max-width: 60ch" data-reveal>
-        <li>Before-and-after bill comparison</li>
-        <li>Rebate and incentive paperwork filed and tracked</li>
-        <li>City energy rule filings, if your building needs them</li>
-        <li>A copy of everything for your records and your next buyer</li>
-      </ul>
     </div>
   </section>
 
   <BookSection source="how-it-works" />
 </Base>
+
+<style is:global>
+  .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .level { padding: 28px 26px; border-radius: 14px; background: #fff; border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+  .level.featured { border-color: var(--glacier-2); box-shadow: 0 0 0 1px var(--glacier-2); }
+  .level .lv { font-stretch: 118%; font-weight: 740; font-size: 34px; line-height: 1; color: var(--glacier-2); }
+  .level > p:not(.lv) { color: var(--ink-2); }
+  .level .fit { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .level .fit b { color: var(--ink); }
+  @media (max-width: 900px) { .levels { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .split .caps { grid-template-columns: minmax(0, 1fr) !important; } }
+</style>

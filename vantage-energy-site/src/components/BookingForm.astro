@@ -44,6 +44,6 @@ const { id = 'book', source = '' } = Astro.props;
     <label for={`${id}-notes`}>Anything we should know? (optional)</label>
     <textarea id={`${id}-notes`} name="notes" rows="3" placeholder="High bills, a unit on its last legs, a city deadline…"></textarea>
   </div>
-  <button type="submit" class="btn full">{site.cta} <span class="arr">→</span></button>
-  <p class="small soft">Free and no obligation.</p>
+  <button type="submit" class="btn full">{site.cta}</button>
+  <p class="tiny soft center">Free and no obligation.</p>
 </form>

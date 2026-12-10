@@ -2,20 +2,18 @@
 import BookingForm from './BookingForm.astro';
 const { source = '', title = 'Start with a free savings check.', id = 'book' } = Astro.props;
 ---
-<section class="section band" id={id}>
+<section class="section dark book" id={id}>
   <div class="wrap book-grid">
-    <div data-reveal>
-      <div class="sec-label mono"><span>Free savings check</span><span>Takes about a minute</span></div>
-      <h2 class="display h2 mt-3">{title}</h2>
-      <p class="lede mt-3">Tell us about the building. We read your bills, look up any energy rules that apply, and tell you honestly whether an audit is worth it.</p>
-      <ul class="checks">
+    <div>
+      <h2 class="display h2">{title}</h2>
+      <p class="lede mt-3">Send us the building address. We read your bills, look up any energy rules that apply, and tell you whether a full audit is worth it.</p>
+      <ul class="book-list">
         <li>No cost and no obligation</li>
         <li>A real person reviews your building</li>
-        <li>If it won’t pay off, we’ll say so</li>
+        <li>If an upgrade won’t pay off, we’ll say so</li>
       </ul>
     </div>
-    <div class="ticket workorder lift" data-reveal>
-      <div class="workorder-head mono"><span>Work order</span><span>Savings check</span></div>
+    <div class="panel">
       <BookingForm id={id} source={source} />
     </div>
   </div>

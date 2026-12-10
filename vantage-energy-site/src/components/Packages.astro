@@ -1,29 +1,26 @@
 ---
 import { packages, alwaysIncluded } from '../data/offer.js';
-const dots = (n) => [1, 2, 3].map((i) => i <= n);
 ---
-<div class="packages">
+<div class="tiers">
   {packages.map((p) => (
-    <article class:list={['ticket pkg', p.featured && 'featured']} data-reveal>
-      <div class="pkg-top">
-        <span class="mono">Package {p.n}</span>
-        {p.featured && <span class="tag lime mono">Most common</span>}
-      </div>
-      <h3 class="h3">{p.name}</h3>
+    <article class:list={['tier', p.featured && 'featured']}>
+      {p.featured && <span class="badge">Most common</span>}
+      <div class="depth" aria-label={`Upgrade depth ${p.depth} of 3`}>{[1, 2, 3].map((i) => <i class:list={[i <= p.depth && 'on']}></i>)}</div>
+      <h3 class="h3">Package {p.n}: {p.name}</h3>
       <p class="for">{p.for}</p>
-      <span class="mono label">Usually includes</span>
-      <ul class="checks">
-        {p.includes.map((i) => <li>{i}</li>)}
-      </ul>
-      <div class="meter">
-        <div class="meter-row"><span>Upfront cost</span><span class="dots" aria-label={`${p.cost} of 3`}>{dots(p.cost).map((on) => <i class:list={[on && 'on']}></i>)}</span></div>
-        <div class="meter-row"><span>Yearly savings</span><span class="dots" aria-label={`${p.savings} of 3`}>{dots(p.savings).map((on) => <i class:list={[on && 'on']}></i>)}</span></div>
-        <div class="meter-row"><span>Time to pay back</span><span class="dots" aria-label={`${p.payback} of 3`}>{dots(p.payback).map((on) => <i class:list={[on && 'on']}></i>)}</span></div>
+      <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
+      <div class="eg">
+        <p>Example: a 40,000 sq ft office, before incentives</p>
+        <dl>
+          <div><dt>Cost</dt><dd>{p.eg.cost}</dd></div>
+          <div><dt>Saves a year</dt><dd class="save">{p.eg.saves}</dd></div>
+          <div><dt>Pays back</dt><dd>{p.eg.payback}</dd></div>
+        </dl>
       </div>
     </article>
   ))}
 </div>
-<div class="card included" data-reveal>
-  <span class="mono">Every package comes with</span>
-  {alwaysIncluded.map((i) => <span>{i}</span>)}
+<div class="tiers-note">
+  <div class="inc">{alwaysIncluded.map((i) => <span>{i}</span>)}</div>
+  <span>Example figures are illustrative. Your audit sets the real numbers.</span>
 </div>
