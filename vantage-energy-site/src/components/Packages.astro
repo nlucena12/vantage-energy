@@ -1,0 +1,30 @@
+---
+import { packages } from '../data/offer.js';
+const rows = [
+  { k: 'cost', label: 'Upfront cost' },
+  { k: 'savings', label: 'Yearly savings' },
+  { k: 'payback', label: 'Time to pay back' },
+];
+---
+<div class="tiers">
+  {packages.map((p) => (
+    <article class:list={['tier', p.featured && 'featured']}>
+      {p.featured && <span class="badge">Most common</span>}
+      <p class="tier-n">Package {p.n}</p>
+      <h3 class="h3">{p.name}</h3>
+      <p class="for">{p.for}</p>
+      <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
+      <dl class="gauge">
+        {rows.map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>
+              <span class="bars" aria-hidden="true">{[1, 2, 3].map((i) => <i class:list={[i <= p.depth && 'on', r.k === 'savings' ? 'g' : 'a']}></i>)}</span>
+              {p.profile[r.k]}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  ))}
+</div>

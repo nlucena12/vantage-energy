@@ -2,85 +2,42 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Ph from '../components/Ph.astro';
-import { site } from '../data/site.js';
+import BookSection from '../components/BookSection.astro';
 ---
-<Base
-  dock
-  title="About"
-  description="Vantage Energy raises NOI for commercial and multifamily buildings by cutting utility costs, and handles their city's energy mandates along the way."
->
-  <section class="hero">
-    <div class="hero-media"><Photo name="about" sizes="100vw" eager /></div>
-    <div class="wrap pb-16 pt-14 md:pb-24 md:pt-24">
-      <h1 class="max-w-[16ch]">We cut your utility bills and raise your NOI.</h1>
-      <p class="lede mt-6 max-w-[50ch]">
-        Vantage Energy lowers energy use in commercial and multifamily buildings, so more of their income stays with the owner.
-        We handle your city's energy mandates along the way, from the first walk-through to the final filing.
-      </p>
+<Base title="About" description="Vantage Energy lowers utility bills in office and retail buildings. We audit, plan and install energy upgrades under one contract, with licensed, insured crews.">
+  <section class="page-hero dark">
+    <div class="grid-bg"></div>
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <h1 class="display h1" style="max-width: 13ch">We take the whole job off your plate.</h1>
+        <p class="lede">Most buildings pay for more energy than they need. Most owners don’t have time to find the fixes, hire the trades and chase the rebates. That is the job we do.</p>
+      </div>
+      <div style="border-radius:14px;overflow:hidden"><Photo name="about" sizes="(min-width: 960px) 55vw, 100vw" eager class="fill" /></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap cols gap-y-12">
-      <div class="col-span-full lg:col-span-6">
-        <h2>Why we do this</h2>
-        <div class="measure mt-5 grid gap-4">
-          <p class="lede">Most buildings are paying for more energy than they need, and most don't have a facilities team to fix it. Finding the upgrades that pay back, hiring contractors, and keeping up with city energy rules lands on an owner or manager who already has a full plate.</p>
-          <p class="lede">We set up Vantage to take that whole job, and to turn it into higher NOI.</p>
-        </div>
-      </div>
-      <div class="col-span-full lg:col-span-5 lg:col-start-8">
-        <div class="dark rounded-3xl p-6 shadow-lift md:p-8">
-          <h2 class="text-[1.625rem] md:text-[1.875rem]">How we work</h2>
-          <ul class="checks mt-5 font-semibold">
-            <li>You sign one agreement with us.</li>
-            <li>We plan the project and bring in the right trades.</li>
-            <li>We manage the work and file what your city requires.</li>
-          </ul>
-          <p class="mt-6">Work performed by licensed, insured contractors.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-wash">
     <div class="wrap">
-      <h2>What that means for you</h2>
-      <ul class="mt-9 grid gap-4 md:grid-cols-3 md:gap-6">
-        <li class="card p-6 md:p-7">
-          <h3>One agreement</h3>
-          <p class="mt-2 text-soft">Your contract is with Vantage, not with a list of separate trades.</p>
-        </li>
-        <li class="card p-6 md:p-7">
-          <h3>One price</h3>
-          <p class="mt-2 text-soft">After the site walk you get one price for the whole job.</p>
-        </li>
-        <li class="card p-6 md:p-7">
-          <h3>One point of contact</h3>
-          <p class="mt-2 text-soft">You talk to us. We talk to the crews and to your city.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap cols gap-y-12">
-      <div class="col-span-full lg:col-span-6">
-        <h2>Who we are</h2>
-        <p class="measure mt-5"><Ph text="team names, roles, short bios, and a photo" /></p>
-      </div>
-      <div class="col-span-full lg:col-span-5 lg:col-start-8">
-        <h2>Where we work</h2>
-        <p class="lede measure mt-5">Commercial and multifamily buildings nationwide. Wherever your building is, we work to your city's energy mandates.</p>
+      <div class="head"><h2 class="display h2">How we work.</h2></div>
+      <div class="caps">
+        <div class="cap"><p class="h4">No guessing</p><p>Every recommendation comes out of an audit, with a price, a savings estimate and a payback.</p></div>
+        <div class="cap"><p class="h4">Straight answers</p><p>If an upgrade won’t pay off for your building, we’ll tell you, even if it means no job for us.</p></div>
+        <div class="cap"><p class="h4">Proper work only</p><p>New LED fixtures or proper retrofit kits, right-sized equipment, permits pulled. No shortcuts that fail in two years.</p></div>
+        <div class="cap"><p class="h4">One contract</p><p>You sign with Vantage. We manage licensed, insured crews, and our Supervisor of Record oversees permitted work.</p></div>
+        <div class="cap"><p class="h4">One point of contact</p><p>You talk to us. We talk to the trades, the utility, the inspectors and your city.</p></div>
+        <div class="cap"><p class="h4">Results on paper</p><p>After the install, we compare your bills before and after and send you the numbers.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="dark plan-grid section">
+  <section class="section tint">
     <div class="wrap">
-      <h2 class="max-w-[20ch]">Find out where your building stands.</h2>
-      <p class="lede mt-5 max-w-[40ch]">Tell us about the building. We look at where it can save and what your city requires, then get back to you.</p>
-      <p class="mt-8"><a href="/contact/" class="btn w-full md:w-auto" data-dock-hide>{site.cta}</a></p>
+      <div class="head">
+        <h2 class="display h2">The team.</h2>
+        <p class="lede"><Ph text="founder names, roles, short bios and a photo of each" /></p>
+      </div>
     </div>
   </section>
+
+  <BookSection source="about" />
 </Base>

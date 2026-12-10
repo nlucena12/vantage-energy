@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Packages from '../components/Packages.astro';
+import BookSection from '../components/BookSection.astro';
+import { site } from '../data/site.js';
+import { services } from '../data/offer.js';
+const total = services.reduce((a, g) => a + g.items.length, 0);
+---
+<Base title="Services" description="Everything Vantage Energy does for office and retail buildings: energy audits, LED lighting and controls, rooftop unit replacement, heat pumps, building controls, incentives, permits and city energy filings.">
+  <section class="page-hero dark">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <h1 class="display h1" style="max-width: 16ch">Everything it takes to lower your bills.</h1>
+      <p class="lede">{total} services across audits, lighting, heating and cooling, building upgrades and paperwork. All under one contract.</p>
+      <div class="btn-row">
+        <a href="/contact/" class="btn">{site.cta}</a>
+        <a href="#packages" class="btn line">See the packages</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {services.map((g, i) => (
+        <div class="svc-group" style={i ? 'margin-top: 64px' : ''}>
+          <h2 class="h3">{g.group}</h2>
+          <div class="caps mt-2">
+            {g.items.map((it) => <div class="cap"><p class="h4">{it.name}</p><p>{it.text}</p></div>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap split">
+      <div>
+        <h2 class="display h2">Who does the work.</h2>
+        <p class="lede mt-3">You sign one contract with Vantage and deal only with us. We manage the crews, the inspectors and the utility.</p>
+        <ul class="trio mt-4">
+          <li><b>Licensed trades.</b> Electrical and mechanical work is done by licensed contractors in your area.</li>
+          <li><b>Insured crews.</b> Every crew on your site carries insurance. Ask us for certificates any time.</li>
+          <li><b>Supervisor of Record.</b> The licensed professional responsible for permitted work on your job.</li>
+        </ul>
+      </div>
+      <div style="border-radius:14px;overflow:hidden"><Photo name="heat-pump" class="fill" sizes="(min-width: 960px) 55vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <section class="section dark" id="packages">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display h2">Bundled into three packages.</h2>
+        <p class="lede">You don’t buy services one at a time. After the audit, we group the fixes that make sense for your building, so the decision is simple.</p>
+      </div>
+      <Packages />
+    </div>
+  </section>
+
+  <BookSection source="services" />
+</Base>
+
+<style is:global>
+  .trio { list-style: none; display: grid; gap: 0; }
+  .trio li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .trio b { color: var(--ink); }
+</style>

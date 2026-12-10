@@ -1,0 +1,110 @@
+{
+  "_howToEdit": [
+    "This file drives the 1-minute savings check at /find-your-path/.",
+    "Each answer has a 'key'. The result screen is built from the keys a visitor picks (see 'results' at the bottom).",
+    "Change the wording freely. If you add or rename a key, update the matching entry under 'results'."
+  ],
+  "questions": [
+    {
+      "id": "type",
+      "text": "What kind of building is it?",
+      "answers": [
+        { "label": "Office", "key": "office" },
+        { "label": "Retail or storefronts", "key": "retail" },
+        { "label": "A mix of office and retail", "key": "mixed" },
+        { "label": "Something else", "key": "other" }
+      ]
+    },
+    {
+      "id": "size",
+      "text": "About how big is it?",
+      "hint": "The whole building, not one suite. A rough guess is fine.",
+      "answers": [
+        { "label": "Under 10,000 sq ft", "key": "small" },
+        { "label": "10,000 to 50,000 sq ft", "key": "mid" },
+        { "label": "Over 50,000 sq ft", "key": "large" },
+        { "label": "Not sure", "key": "size-unknown" }
+      ]
+    },
+    {
+      "id": "lights",
+      "text": "What are most of the ceiling lights?",
+      "hint": "Long tubes in a panel or a dim, buzzy glow usually means fluorescent.",
+      "answers": [
+        { "label": "Older fluorescent tubes or bulbs", "key": "lights-old" },
+        { "label": "A mix of old and LED", "key": "lights-mix" },
+        { "label": "Almost all LED", "key": "lights-led" },
+        { "label": "Not sure", "key": "lights-unknown" }
+      ]
+    },
+    {
+      "id": "hvac",
+      "text": "How old are the heating and cooling units?",
+      "hint": "Usually boxes on the roof. Check the label or ask your service company.",
+      "answers": [
+        { "label": "Less than 10 years", "key": "hvac-new" },
+        { "label": "10 to 15 years", "key": "hvac-mid" },
+        { "label": "More than 15 years", "key": "hvac-old" },
+        { "label": "Not sure", "key": "hvac-unknown" }
+      ]
+    },
+    {
+      "id": "bills",
+      "text": "Who pays the utility bills?",
+      "answers": [
+        { "label": "The owner pays", "key": "owner-pays" },
+        { "label": "Tenants pay their own", "key": "tenant-pays" },
+        { "label": "Some of each", "key": "split-pays" },
+        { "label": "Not sure", "key": "pays-unknown" }
+      ]
+    },
+    {
+      "id": "rules",
+      "text": "Does your city or state require buildings to report or cut energy use?",
+      "hint": "Many large cities do, and the list keeps growing.",
+      "answers": [
+        { "label": "Yes", "key": "rules-yes" },
+        { "label": "No", "key": "rules-no" },
+        { "label": "Not sure", "key": "rules-unknown" }
+      ]
+    }
+  ],
+  "results": {
+    "packages": {
+      "1": { "name": "Package 1 · Quick wins", "why": "Your fastest money is likely in lighting and in how the building is scheduled. Low cost, short payback, little disruption." },
+      "2": { "name": "Package 2 · Core upgrade", "why": "Your heating and cooling is old enough that replacing it on your schedule, with the right size and efficiency, usually beats waiting for a breakdown." },
+      "3": { "name": "Package 3 · Whole building", "why": "Older equipment plus an energy rule to meet usually calls for a planned, building-wide upgrade, done in phases you can budget for." }
+    },
+    "look": {
+      "lights-old": "Swap old fluorescent fixtures for LED, often half the lighting energy or better",
+      "lights-mix": "Finish the LED switch and add sensors so lights shut off in empty rooms",
+      "lights-led": "Add occupancy and daylight sensors to the LED lights you already have",
+      "lights-unknown": "Count and check every light fixture during the walk-through",
+      "hvac-old": "Plan high-efficiency replacements for the oldest rooftop units before they fail",
+      "hvac-mid": "Add smarter controls to the units you have, and plan the next replacements",
+      "hvac-new": "Tune schedules and settings so newer units aren’t running over empty space",
+      "hvac-unknown": "Read the age and condition of every heating and cooling unit",
+      "office": "Turn heating, cooling and lights down after hours and on weekends",
+      "retail": "Check sign, parking lot and display lighting, which often runs all night",
+      "mixed": "Check after-hours schedules for the offices and night lighting for the shops",
+      "other": "Look at what runs the longest hours in your building, which is usually where the money is"
+    },
+    "bills": {
+      "owner-pays": "You pay the bills, so every dollar saved stays with you, every month.",
+      "tenant-pays": "Your tenants pay the bills, so the savings land on their side. Owners still gain from fewer repair calls, newer equipment, easier leasing and meeting city rules. We’ll look at what your leases allow before you decide.",
+      "split-pays": "You split the bills, so we’ll show which savings are yours and which go to tenants before you decide.",
+      "pays-unknown": "We’ll work out who keeps the savings from your leases and bills before you spend anything."
+    },
+    "rules": {
+      "rules-yes": "We’ll find out exactly which rule applies, build it into your plan, and file the paperwork.",
+      "rules-no": "No rule to meet. We’ll focus only on what lowers your bills.",
+      "rules-unknown": "We’ll check whether any city or state energy rule covers your building."
+    },
+    "size": {
+      "small": "Smaller buildings usually start with lighting and controls. We’ll tell you plainly if a project isn’t worth it.",
+      "mid": "",
+      "large": "Larger buildings usually justify a detailed audit, and often qualify for bigger incentives.",
+      "size-unknown": ""
+    }
+  }
+}

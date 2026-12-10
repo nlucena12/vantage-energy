@@ -1,0 +1,11 @@
+---
+const { c } = Astro.props;
+---
+<a class="case-card" href={`/case-studies/#${c.slug}`}>
+  <div class="chips-row"><span class="chip">{c.typeLabel}</span><span class="chip">{c.upgrade}</span></div>
+  <p class="big">{c.stat}</p>
+  <p class="bigl">{c.statLabel}</p>
+  <p class="h4">{c.title}</p>
+  <p class="meta">{c.place}, {c.size}</p>
+  <span class="go">Read the case study</span>
+</a>
