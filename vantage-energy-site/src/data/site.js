@@ -1,7 +1,7 @@
 // Company details used across the site. Replace each [PLACEHOLDER: ...] with the real value.
 export const site = {
   name: 'Vantage Energy',
-  url: 'https://vantage-energy.netlify.app',
+  url: 'https://vantageenergy.us',
   cta: 'Book a free savings check',
   tagline: 'Spend less on power. Keep more of your rent.',
   phone: '[PLACEHOLDER: phone number]',
