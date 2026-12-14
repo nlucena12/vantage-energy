@@ -182,13 +182,16 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
       var r = svg.getBoundingClientRect();
       return { x: (e.clientX - r.left) * 700 / r.width, y: (e.clientY - r.top) * 640 / r.height };
     }
-    fig.addEventListener('pointermove', function (e) {
+    // Mouse only: on phones and tablets the hover light looked odd, so it's skipped.
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover) fig.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
       if (!started) return;
       if (!ready) { fig.classList.add('done'); ready = true; }
       pt = toSvg(e);
       torch.setAttribute('cx', pt.x); torch.setAttribute('cy', pt.y); fig.classList.add('hover');
       if (!frame) frame = requestAnimationFrame(paint);
     });
-    fig.addEventListener('pointerleave', function () { pt = null; fig.classList.remove('hover'); if (!frame) frame = requestAnimationFrame(paint); });
+    if (canHover) fig.addEventListener('pointerleave', function () { pt = null; fig.classList.remove('hover'); if (!frame) frame = requestAnimationFrame(paint); });
   })();
 </script>
