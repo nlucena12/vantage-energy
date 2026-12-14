@@ -170,7 +170,7 @@ ul, ol { margin: 0; padding: 0; }
 .scan .w.b { fill-opacity: .62; }
 .scan .rtu { fill: var(--amber); fill-opacity: .9; animation: settle-rtu 1s var(--ease) var(--d, 3.6s) both; }
 .scan .rtu.s { fill-opacity: .55; }
-.scan { cursor: crosshair; }
+@media (hover: hover) and (pointer: fine) { .scan { cursor: crosshair; } }
 .scan:not(.play), .scan:not(.play) * { animation-play-state: paused !important; }
 .scan .torch { opacity: 0; transition: opacity .3s; pointer-events: none; mix-blend-mode: screen; }
 .scan.hover .torch { opacity: 1; }
