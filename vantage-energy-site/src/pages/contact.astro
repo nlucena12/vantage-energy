@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookingForm from '../components/BookingForm.astro';
-import Ph from '../components/Ph.astro';
 import { site } from '../data/site.js';
 ---
 <Base title="Book a free savings check" description="Book a free savings check for your office or retail building. We review your bills and building and tell you where the savings are." dock={false}>
@@ -18,8 +17,8 @@ import { site } from '../data/site.js';
         </ul>
         <div class="mt-5 soft small" style="display:grid;gap:6px">
           <span>Prefer to talk?</span>
-          <span><Ph text={site.phone} /></span>
-          <span><Ph text={site.email} /></span>
+          <a class="link" href={site.phoneHref}>{site.phone}</a>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>
       <div class="panel"><BookingForm id="contact" source="contact" /></div>

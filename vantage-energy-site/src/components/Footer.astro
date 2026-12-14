@@ -1,5 +1,4 @@
 ---
-import Ph from './Ph.astro';
 import Logo from './Logo.astro';
 import { site, nav } from '../data/site.js';
 ---
@@ -21,15 +20,15 @@ import { site, nav } from '../data/site.js';
       <div>
         <h2>Talk to us</h2>
         <ul>
-          <li><Ph text={site.phone} /></li>
-          <li><Ph text={site.email} /></li>
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li>Serving office and retail buildings nationwide</li>
         </ul>
       </div>
     </div>
     <div class="base">
-      <span>&copy; {new Date().getFullYear()} <Ph text={site.legalName} /></span>
-      <span>Work performed by licensed, insured contractors. Not affiliated with any government program.</span>
+      <span>&copy; {new Date().getFullYear()} {site.legalName}</span>
+      <span>Work performed by licensed, insured contractors.</span>
     </div>
   </div>
 </footer>
