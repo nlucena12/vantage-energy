@@ -154,7 +154,21 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
     });
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ready = false;
-    setTimeout(function () { fig.classList.add('done'); ready = true; }, reduce ? 0 : 4300);
+    // The scan waits until the building is mostly on screen (on phones it sits below the headline).
+    var started = false;
+    function play() {
+      if (started) return;
+      started = true;
+      fig.classList.add('play');
+      setTimeout(function () { fig.classList.add('done'); ready = true; }, reduce ? 0 : 4300);
+    }
+    if (reduce || !('IntersectionObserver' in window)) play();
+    else {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].intersectionRatio >= 0.6) { io.disconnect(); play(); }
+      }, { threshold: [0, 0.6] });
+      io.observe(svg);
+    }
     var R = 125, frame = null, pt = null;
     function paint() {
       frame = null;
@@ -169,6 +183,7 @@ const path = (l) => `M${l.from[0].toFixed(1)},${l.from[1].toFixed(1)} L${(l.from
       return { x: (e.clientX - r.left) * 700 / r.width, y: (e.clientY - r.top) * 640 / r.height };
     }
     fig.addEventListener('pointermove', function (e) {
+      if (!started) return;
       if (!ready) { fig.classList.add('done'); ready = true; }
       pt = toSvg(e);
       torch.setAttribute('cx', pt.x); torch.setAttribute('cy', pt.y); fig.classList.add('hover');
