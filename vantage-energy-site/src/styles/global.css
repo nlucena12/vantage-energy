@@ -139,8 +139,9 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 760px) { .foot .cols { grid-template-columns: 1fr 1fr; } .foot .cols > :first-child { grid-column: 1 / -1; } }
 
 /* Mobile action bar */
-.dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: none; transform: translateY(160%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .3s var(--ease), opacity .2s, visibility 0s linear .3s; }
-.dock .btn { width: 100%; box-shadow: 0 10px 24px rgba(10, 22, 34, .3); -webkit-tap-highlight-color: transparent; }
+/* Full-width navy bar: iPhone Safari tints its bottom toolbar with the color of fixed elements, so this keeps it navy instead of yellow. */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #0a1622; border-top: 1px solid rgba(143, 178, 212, .16); z-index: 40; display: none; transform: translateY(100%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .3s var(--ease), opacity .2s, visibility 0s linear .3s; }
+.dock .btn { width: 100%; box-shadow: none; -webkit-tap-highlight-color: transparent; }
 .dock.is-on { transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition: transform .3s var(--ease), opacity .2s, visibility 0s; }
 @media (max-width: 760px) { .dock { display: block; } .has-dock .foot { padding-bottom: 100px; } }
 
