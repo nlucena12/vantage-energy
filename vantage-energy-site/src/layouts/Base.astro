@@ -26,30 +26,12 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
   </head>
-  <body class:list={[dock && 'has-dock']}>
+  <body>
     <a href="#main" class="skip">Skip to main content</a>
     <Header />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    {dock && (
-      <div class="dock" data-dock>
-        <a href="/contact/" class="btn">{site.cta}</a>
-      </div>
-      <script is:inline>
-        (function () {
-          var dock = document.querySelector('[data-dock]');
-          var forms = document.querySelectorAll('form, [data-dock-hide]');
-          function update() {
-            var near = false;
-            forms.forEach(function (f) { var r = f.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) near = true; });
-            dock.classList.toggle('is-on', window.scrollY > 560 && !near);
-          }
-          window.addEventListener('scroll', update, { passive: true });
-          update();
-        })();
-      </script>
-    )}
   </body>
 </html>
