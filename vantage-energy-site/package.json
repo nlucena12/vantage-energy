@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "astro dev --root ./afterhours",
+    "build": "node build-afterhours.mjs",
+    "preview": "astro preview",
+    "build:legacy": "astro build",
+    "dev:legacy": "astro dev"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
