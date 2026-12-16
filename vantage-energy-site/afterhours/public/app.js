@@ -171,3 +171,12 @@ document.querySelectorAll('.tour').forEach(tour=>{
   });
   tour.classList.add('ready');
 });
+document.querySelectorAll('.tour').forEach(tour=>{
+ const pins=[...tour.querySelectorAll('.mini button')];
+ function caption(){
+   const idx=pins.findIndex(p=>p.getAttribute('aria-pressed')==='true');
+   tour.querySelector('.figure-n').textContent=idx<0?'01 – 04':'0'+(idx+1)+' / 04';
+   tour.querySelector('.figure-name').textContent=idx<0?'Select a building system':tour.querySelectorAll('summary')[idx].textContent.slice(2);
+ }
+ tour.addEventListener('click',caption);
+});
