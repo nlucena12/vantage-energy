@@ -147,3 +147,27 @@ async function initDusk(story){
 }
 const story=document.querySelector('.story');
 if(story)initDusk(story).catch(()=>story.classList.remove('active'));
+
+// Show the same part of the building in the model and the service list.
+document.querySelectorAll('.tour').forEach(tour=>{
+  const pins=[...tour.querySelectorAll('.mini button')];
+  const rows=[...tour.querySelectorAll('details')];
+  const select=index=>{
+    rows.forEach((row,i)=>{
+      row.open=i===index;
+      pins[i].setAttribute('aria-pressed',String(row.open));
+    });
+  };
+  rows.forEach((row,i)=>{
+    row.querySelector('summary').addEventListener('click',event=>{
+      event.preventDefault();
+      select(row.open ? -1 : i);
+    });
+    pins[i].addEventListener('click',()=>{
+      select(i);
+      if(row.getBoundingClientRect().bottom>innerHeight && matchMedia('(max-width: 820px)').matches)
+        row.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+  });
+  tour.classList.add('ready');
+});
