@@ -180,3 +180,45 @@ document.querySelectorAll('.tour').forEach(tour=>{
  }
  tour.addEventListener('click',caption);
 });
+
+// Preserve direct links from the building cutaway, including links in the offline preview.
+const directory=document.querySelector('.directory');
+if(directory){
+  const links=[...directory.querySelectorAll('.system-menu a')];
+  const groups=[...directory.querySelectorAll('.system')];
+  const select=directory.querySelector('select');
+  const preview=location.protocol==='about:'&&window!==parent;
+  function showService(hash,move){
+    const key=hash==='#controls'?'hvac':hash.slice(1);
+    const active=groups.find(group=>group.id===key)||groups[0];
+    groups.forEach((group,i)=>{
+      group.hidden=group!==active;
+      if(!group.hidden)links[i].setAttribute('aria-current','true');
+      else links[i].removeAttribute('aria-current');
+    });
+    select.value=active.id;
+    if(move&&key&&groups.some(group=>group.id===key)){
+      directory.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function choose(id){
+    if(!preview&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    showService('#'+id,true);
+  }
+  links.forEach(link=>link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    event.stopPropagation();
+    choose(link.hash.slice(1));
+  }));
+  select.onchange=()=>choose(select.value);
+  const initial=preview?parent.location.hash.split('#')[2]:location.hash.slice(1);
+  showService('#'+(initial||''),!!initial);
+  directory.classList.add('enhanced');
+  addEventListener('hashchange',()=>showService(location.hash,true));
+}
+const stages=[...document.querySelectorAll('.stages details')];
+const illustrations=document.querySelectorAll('.stage-art img');
+stages.forEach((stage,i)=>stage.addEventListener('toggle',()=>{
+  if(stage.open)illustrations.forEach((img,j)=>img.hidden=i!==j);
+}));
